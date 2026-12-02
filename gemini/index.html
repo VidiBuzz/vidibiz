@@ -16,7 +16,7 @@
   <link rel="preload" href="../assets/fonts/KumbhSans-wght.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Kumbh+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/vidibiz.css">
   <link rel="stylesheet" href="../assets/css/vidibiz-a2ui.css">
   <link rel="stylesheet" href="../assets/css/vidibiz-front.css">
@@ -70,7 +70,7 @@
       color: var(--gold-light);
     }
     .ql-subtitle {
-      font-family: 'Open Sans', var(--body);
+      font-family: var(--brand);
       font-size: 15px;
       color: var(--muted);
       max-width: 68ch;
@@ -205,7 +205,7 @@
       line-height: 1.25;
     }
     .ql-desc {
-      font-family: 'Open Sans', var(--body);
+      font-family: var(--brand);
       font-size: 13.5px;
       line-height: 1.5;
       color: var(--muted);
@@ -252,7 +252,7 @@
       margin: 0 0 4px;
     }
     .ql-detail-text {
-      font-family: 'Open Sans', var(--body);
+      font-family: var(--brand);
       font-size: 13.5px;
       color: var(--muted);
       margin: 0;
@@ -357,12 +357,74 @@
       color: var(--gold-light);
     }
     .ql-cta-copy {
-      font-family: 'Open Sans', var(--body);
+      font-family: var(--brand);
       font-size: 14.5px;
       line-height: 1.55;
       color: #d6e0f0;
       max-width: 64ch;
-      margin: 0 0 12px;
+      margin: 0 0 14px;
+    }
+    .ql-bundle-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .ql-bundle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(5, 7, 13, 0.72);
+      border: 1px solid var(--border);
+      font-family: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .ql-bundle-chip img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+    .ql-bundle-gallery {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ql-bundle-shot {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(14, 19, 32, 0.8);
+    }
+    .ql-bundle-shot img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .ql-bundle-shot figcaption {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .ql-bundle-shot figcaption span {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--gold-light);
+    }
+    @media (max-width: 720px) {
+      .ql-bundle-gallery {
+        grid-template-columns: 1fr;
+      }
     }
     .ql-cta-bullets {
       display: flex;
@@ -589,19 +651,42 @@
               VidiFlow<sup class="tm">™</sup> HX: <span>Quick Launch SmartStack<sup class="tm">™</sup> V1</span>
             </h2>
             <p class="ql-cta-copy">
-              Go live in under an hour with a complete <strong>SmartStack<sup class="tm">™</sup> V1</strong> configuration and <strong>custom strategy consulting for your initial setup</strong>—wiring your four-app Gemini Lane directly into VidiFlow<sup class="tm">™</sup> HX.
+              Go live in under an hour with a complete <strong>SmartStack<sup class="tm">™</sup> V1</strong> configuration and <strong>custom strategy consulting for your initial setup</strong>. <strong>Gemini Lane is included with all VidiFlow<sup class="tm">™</sup> HX accounts.</strong>
             </p>
             <ul class="ql-cta-bullets">
               <li>✓ &lt; 1 Hour Live Configuration</li>
               <li>✓ Custom Initial Setup Strategy Consulting</li>
-              <li>✓ Turnkey SmartStack™ V1 + Gemini Lane Handoff</li>
+              <li>✓ Gemini Lane Included with All VidiFlow™ HX Accounts</li>
             </ul>
+            <div class="ql-bundle-icons" aria-label="Included Bundle Icons">
+              <span class="ql-bundle-chip"><img src="../assets/img/brand/vidiflow-hx-icon.svg" alt="">VidiFlow™ HX</span>
+              <span class="ql-bundle-chip"><img src="../assets/img/brand/simplestack-logo.svg" alt="">SmartStack™ V1</span>
+              <span class="ql-bundle-chip"><img src="../assets/img/brand/quicklaunch-icon.svg" alt="">&lt; 1 Hr Launch</span>
+              <span class="ql-bundle-chip"><img src="../assets/img/brand/strategy-icon.svg" alt="">Strategy Consulting</span>
+              <span class="ql-bundle-chip"><img src="../assets/img/brand/equitygen-icon.svg" alt="">EquityGen</span>
+              <span class="ql-bundle-chip"><img src="../assets/img/brand/vidibiz-logo.svg" alt="">VidiBiz™</span>
+            </div>
           </div>
           <div class="ql-cta-actions">
             <a class="btn btn--gold" href="mailto:cryptocashbuilders@gmail.com?subject=Book%20%24999%20VidiFlow%20HX%3A%20Quick%20Launch%20SmartStack%20V1&amp;body=Hi%20Stu%2C%0A%0AI%27d%20like%20to%20book%20the%20%24999%20VidiFlow%20HX%3A%20Quick%20Launch%20SmartStack%20V1%20configuration%20(%3C%201%20hour)%20with%20custom%20strategy%20consulting%20for%20initial%20setup.%0A%0ABest%2C">Book $999 Quick Launch →</a>
             <a class="btn btn--glass btn--sm" href="/#launch-simulator">Preview in Channel Builder</a>
           </div>
         </aside>
+
+        <div class="ql-bundle-gallery" aria-label="SmartStack V1 Bundle Visuals">
+          <figure class="ql-bundle-shot">
+            <img src="../assets/img/heroes/simplestack-ecosystem.jpg" alt="SmartStack V1 Ecosystem Overview" loading="lazy">
+            <figcaption>SmartStack™ V1 Architecture <span>Included</span></figcaption>
+          </figure>
+          <figure class="ql-bundle-shot">
+            <img src="../assets/img/heroes/quicklaunch-timeline.jpg" alt="Under 1 Hour Quick Launch Timeline" loading="lazy">
+            <figcaption>&lt; 1 Hour Quick Launch Flow <span>Live Setup</span></figcaption>
+          </figure>
+          <figure class="ql-bundle-shot">
+            <img src="../assets/img/groups/studio-broadcast-duo.png" alt="VidiFlow HX Broadcast and Gemini Lane Team" loading="lazy">
+            <figcaption>Gemini Lane + Broadcast Desk <span>All HX Accounts</span></figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   </main>

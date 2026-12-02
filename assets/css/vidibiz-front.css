@@ -1,10 +1,19 @@
 /* VidiBiz™ New Front Page — Editorial Broadcast & Sovereign Studio Layer
    Built on Grid Spec v1 (4px base, 1440px max-width, 12/8/4 cols)
-   Brand lock: Kumbh Sans (display), Open Sans (body), JetBrains Mono (telemetry) */
+   Brand lock: Kumbh Sans (display & body), JetBrains Mono (telemetry) */
 
 :root {
-  --body: 'Open Sans', 'Inter', 'Kumbh Sans', system-ui, -apple-system, sans-serif;
+  --brand: 'Kumbh Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --body: 'Kumbh Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --grid-gap: 24px;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--body);
 }
 
 /* Shell alignment to Grid Spec v1 */
@@ -543,9 +552,104 @@
   color: var(--muted);
 }
 
+/* Bundle Logos & Studio Gallery */
+.bundle-logos-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.bundle-logo-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(14, 19, 32, 0.84);
+  border: 1px solid var(--border);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.bundle-logo-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-border);
+}
+
+.bundle-logo-card img {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.bundle-logo-card b {
+  display: block;
+  font-family: var(--brand);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.bundle-logo-card span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.bundle-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.bundle-shot {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: rgba(14, 19, 32, 0.78);
+}
+
+.bundle-shot img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.bundle-shot figcaption {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.bundle-shot figcaption b {
+  font-family: var(--brand);
+  color: var(--text);
+}
+
+.bundle-shot figcaption span {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gold-light);
+}
+
 /* Responsive Breakpoints (Grid Spec v1: 1280 / 768 / 375) */
 @media (max-width: 1279px) {
   .stack-swimlane {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bundle-logos-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bundle-gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .front-hero__grid {
@@ -562,6 +666,12 @@
   }
   .hero-telemetry {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bundle-logos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bundle-gallery-grid {
+    grid-template-columns: 1fr;
   }
   .stack-swimlane {
     grid-template-columns: 1fr;
