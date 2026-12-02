@@ -306,6 +306,91 @@
       color: var(--gold-light);
       margin-right: 6px;
     }
+    .ql-cta-banner {
+      margin-top: 20px;
+      padding: 26px 28px;
+      border-radius: var(--r-xl);
+      border: 1px solid var(--gold-border);
+      background:
+        radial-gradient(520px 220px at 0% 50%, rgba(201, 164, 106, 0.18), transparent 70%),
+        radial-gradient(480px 220px at 100% 50%, rgba(34, 211, 238, 0.12), transparent 70%),
+        linear-gradient(135deg, rgba(17, 24, 39, 0.92), rgba(8, 12, 22, 0.96));
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) auto;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.45);
+    }
+    .ql-cta-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .ql-cta-price {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--pill);
+      background: rgba(201, 164, 106, 0.18);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .ql-cta-title {
+      font-family: var(--brand);
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      margin: 0 0 8px;
+    }
+    .ql-cta-title span {
+      color: var(--gold-light);
+    }
+    .ql-cta-copy {
+      font-family: 'Open Sans', var(--body);
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #d6e0f0;
+      max-width: 64ch;
+      margin: 0 0 12px;
+    }
+    .ql-cta-bullets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--cyan);
+    }
+    .ql-cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    @media (max-width: 900px) {
+      .ql-cta-banner {
+        grid-template-columns: 1fr;
+      }
+      .ql-cta-actions {
+        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
     @media (max-width: 1080px) {
       .ql-track {
         grid-template-columns: 1fr 1fr;
@@ -492,6 +577,31 @@
             <a class="btn btn--gold btn--sm" href="https://101.vidiflow.net/gemini/" target="_blank" rel="noopener noreferrer">Open 101 Gemini Mission Control ↗</a>
           </div>
         </div>
+
+        <!-- $999 VIDIFLOW HX: QUICK LAUNCH SMARTSTACK V1 CTA -->
+        <aside class="ql-cta-banner" aria-labelledby="ql-cta-heading">
+          <div>
+            <div class="ql-cta-kicker">
+              <span class="ql-cta-price">$999 Flat</span>
+              <span>· Less Than 1 Hour Setup · Custom Strategy Consulting</span>
+            </div>
+            <h2 id="ql-cta-heading" class="ql-cta-title">
+              VidiFlow<sup class="tm">™</sup> HX: <span>Quick Launch SmartStack<sup class="tm">™</sup> V1</span>
+            </h2>
+            <p class="ql-cta-copy">
+              Go live in under an hour with a complete <strong>SmartStack<sup class="tm">™</sup> V1</strong> configuration and <strong>custom strategy consulting for your initial setup</strong>—wiring your four-app Gemini Lane directly into VidiFlow<sup class="tm">™</sup> HX.
+            </p>
+            <ul class="ql-cta-bullets">
+              <li>✓ &lt; 1 Hour Live Configuration</li>
+              <li>✓ Custom Initial Setup Strategy Consulting</li>
+              <li>✓ Turnkey SmartStack™ V1 + Gemini Lane Handoff</li>
+            </ul>
+          </div>
+          <div class="ql-cta-actions">
+            <a class="btn btn--gold" href="mailto:cryptocashbuilders@gmail.com?subject=Book%20%24999%20VidiFlow%20HX%3A%20Quick%20Launch%20SmartStack%20V1&amp;body=Hi%20Stu%2C%0A%0AI%27d%20like%20to%20book%20the%20%24999%20VidiFlow%20HX%3A%20Quick%20Launch%20SmartStack%20V1%20configuration%20(%3C%201%20hour)%20with%20custom%20strategy%20consulting%20for%20initial%20setup.%0A%0ABest%2C">Book $999 Quick Launch →</a>
+            <a class="btn btn--glass btn--sm" href="/#launch-simulator">Preview in Channel Builder</a>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
