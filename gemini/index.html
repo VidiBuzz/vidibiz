@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gemini Quick Launch — VidiBiz™ · Four-App Handoffs</title>
+  <meta name="description" content="Gemini Quick Launch on VidiBiz™: connect Gemini App, Gemini Notebook, Antigravity Agent Harness, and Google Drive in one continuous four-app handoff loop.">
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidiBiz™">
+  <meta property="og:title" content="Gemini Quick Launch — Four-App Handoffs · VidiBiz™">
+  <meta property="og:description" content="Launch Gemini App, Gemini Notebook, Antigravity Agent Harness, and Google Drive in one continuous creation loop.">
+  <meta property="og:url" content="https://vidibiz.com/gemini">
+  <meta property="og:image" content="https://vidibiz.com/assets/img/stu/stu-bio-card.png">
+  <link rel="icon" href="../assets/img/brand/vm-mark-aperture.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/KumbhSans-wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/vidibiz.css">
+  <link rel="stylesheet" href="../assets/css/vidibiz-a2ui.css">
+  <link rel="stylesheet" href="../assets/css/vidibiz-front.css">
+  <style>
+    .ql-hero {
+      padding: 36px 0 48px;
+      position: relative;
+    }
+    .ql-shell {
+      position: relative;
+      border-radius: var(--r-xl);
+      border: 1px solid var(--border-strong);
+      background:
+        radial-gradient(640px 260px at 8% 0%, rgba(34, 211, 238, 0.12), transparent 65%),
+        radial-gradient(560px 240px at 92% 10%, rgba(201, 164, 106, 0.14), transparent 65%),
+        rgba(10, 14, 26, 0.88);
+      padding: 28px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px);
+    }
+    .ql-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .ql-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    .ql-title {
+      font-family: var(--brand);
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin: 0 0 8px;
+      color: #ffffff;
+    }
+    .ql-title span {
+      color: var(--gold-light);
+    }
+    .ql-subtitle {
+      font-family: 'Open Sans', var(--body);
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 68ch;
+      margin: 0;
+    }
+    .ql-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ql-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: var(--pill);
+      border: 1px solid var(--gold-border);
+      background: var(--gold-tint);
+      color: var(--gold-light);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .ql-track {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    .ql-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(148, 163, 184, 0.65);
+    }
+    .ql-arrow svg {
+      width: 18px;
+      height: 18px;
+    }
+    .ql-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      background: rgba(14, 19, 32, 0.85);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .ql-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.45);
+    }
+    .ql-card.active {
+      border-color: var(--cyan);
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.12), rgba(14, 19, 32, 0.94));
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 16px 36px rgba(34, 211, 238, 0.14);
+    }
+    .ql-open {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(5, 7, 13, 0.72);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .ql-open:hover {
+      color: #ffffff;
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.18);
+    }
+    .ql-open svg {
+      width: 15px;
+      height: 15px;
+    }
+    .ql-card-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 18px;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+      width: 100%;
+    }
+    .ql-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-right: 34px;
+    }
+    .ql-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(5, 7, 13, 0.85);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ql-logo svg {
+      width: 26px;
+      height: 26px;
+    }
+    .ql-step {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+    }
+    .ql-name {
+      font-family: var(--brand);
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .ql-desc {
+      font-family: 'Open Sans', var(--body);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0;
+      flex: 1;
+    }
+    .ql-chip {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: var(--pill);
+      border: 1px solid var(--border);
+      background: rgba(5, 7, 13, 0.72);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--gold-light);
+    }
+    .ql-detail {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      background: rgba(5, 7, 13, 0.76);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+    }
+    .ql-detail-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+    .ql-detail-title {
+      font-family: var(--brand);
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 0 4px;
+    }
+    .ql-detail-text {
+      font-family: 'Open Sans', var(--body);
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .ql-io {
+      display: grid;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .ql-io-row {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .ql-io-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold);
+      min-width: 52px;
+    }
+    .ql-io-value {
+      color: var(--text);
+    }
+    .ql-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ql-return {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--gold-border);
+      background: var(--gold-tint);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .ql-return strong {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      margin-right: 6px;
+    }
+    @media (max-width: 1080px) {
+      .ql-track {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .ql-arrow {
+        display: none;
+      }
+      .ql-detail {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .ql-shell {
+        padding: 18px;
+      }
+      .ql-track {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Live Broadcast Status Strip -->
+  <div class="broadcast-bar">
+    <div class="shell broadcast-bar__inner">
+      <span class="live-chip"><span class="pulse-dot"></span> VidiBiz™ · Gemini Lane</span>
+      <div class="broadcast-items">
+        <span><strong>01 ·</strong> Gemini App</span>
+        <span><strong>02 ·</strong> Gemini Notebook</span>
+        <span><strong>03 ·</strong> Antigravity Agent Harness</span>
+        <span><strong>04 ·</strong> Google Drive</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand-lockup" href="/">
+        <span class="brand-mark">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" stroke="#C9A46A" stroke-width="3"/>
+            <path d="M18 22L32 46L46 22" stroke="#F0D9A8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="17" r="3.5" fill="#22D3EE"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-word">Vidi<span class="gold">Biz</span><sup class="tm">™</sup></span>
+          <span class="brand-sub">Gemini Quick Launch</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/">Home</a>
+        <a href="/gemini" class="active">Gemini Quick Launch</a>
+        <a href="/stu.html">Stu’s Profile</a>
+        <a href="https://101.vidiflow.net/gemini/" target="_blank" rel="noopener">101 Gemini Lane ↗</a>
+        <a href="https://vidibio.net/" target="_blank" rel="noopener">VidiBio™ ↗</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--glass btn--sm" href="/">← VidiBiz Home</a>
+        <a class="btn btn--cyan btn--sm" href="https://101.vidiflow.net/gemini/" target="_blank" rel="noopener">101 Mission Control ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION BELOW MENU: GEMINI QUICK LAUNCH -->
+    <section class="ql-hero" aria-labelledby="ql-heading">
+      <div class="shell">
+        <div class="ql-shell">
+          <header class="ql-header">
+            <div>
+              <div class="ql-kicker"><span class="pulse-dot"></span> Gemini Lane — Four-App Handoffs</div>
+              <h1 id="ql-heading" class="ql-title">Gemini Quick Launch. <span>Four Apps. One Flow.</span></h1>
+              <p class="ql-subtitle">Launch every app connected in Gemini Lane and move from concept to grounded brief, tested build, and Drive archive.</p>
+            </div>
+            <div class="ql-meta">
+              <span class="ql-pill">04 Connected Apps · 01 Return Loop</span>
+            </div>
+          </header>
+
+          <div class="ql-track" role="group" aria-label="Gemini Lane Four-App Handoffs">
+            <!-- 1. Gemini App -->
+            <article class="ql-card active" data-app="gemini">
+              <a class="ql-open" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" aria-label="Open Gemini App in a new tab" title="Open Gemini App">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              </a>
+              <button class="ql-card-btn" type="button" aria-pressed="true" onclick="selectQuickApp('gemini')" onkeydown="quickArrowNav(event, 'gemini')">
+                <div class="ql-card-top">
+                  <span class="ql-logo" aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><defs><linearGradient id="vbGeminiGrad" x1="7" y1="5" x2="41" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#78A9FF"/><stop offset=".48" stop-color="#9B8AFB"/><stop offset="1" stop-color="#E28AC5"/></linearGradient></defs><path d="M24 3c1.7 11.1 9.9 19.3 21 21-11.1 1.7-19.3 9.9-21 21-1.7-11.1-9.9-19.3-21-21 11.1-1.7 19.3-9.9 21-21Z" fill="url(#vbGeminiGrad)"/></svg>
+                  </span>
+                  <span class="ql-step">01 / IDEATE</span>
+                </div>
+                <h2 class="ql-name">1. Gemini App</h2>
+                <p class="ql-desc">Approve the concept, audience, creative brief, and asset list.</p>
+                <span class="ql-chip">Creative brief + asset list</span>
+              </button>
+            </article>
+
+            <div class="ql-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10h11M11 6l4 4-4 4"/></svg></div>
+
+            <!-- 2. Gemini Notebook -->
+            <article class="ql-card" data-app="notebook">
+              <a class="ql-open" href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Gemini Notebook in a new tab" title="Open Gemini Notebook (NotebookLM)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              </a>
+              <button class="ql-card-btn" type="button" aria-pressed="false" onclick="selectQuickApp('notebook')" onkeydown="quickArrowNav(event, 'notebook')">
+                <div class="ql-card-top">
+                  <span class="ql-logo" aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><rect x="7" y="5" width="34" height="38" rx="8" fill="#E8F1FF"/><path d="M15 5h18a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H15V5Z" fill="#4285F4"/><path d="M15 5h6v38h-6a6 6 0 0 1-6-6V11a6 6 0 0 1 6-6Z" fill="#75B7FF"/><path d="M21 12h12v24H21z" fill="#F8FBFF"/><path d="M24 18h6M24 23h6M24 28h4" stroke="#8AB4F8" stroke-width="2" stroke-linecap="round"/><path d="M18 11v26" stroke="#D5E6FF" stroke-width="2"/></svg>
+                  </span>
+                  <span class="ql-step">02 / GROUND</span>
+                </div>
+                <h2 class="ql-name">2. Gemini Notebook</h2>
+                <p class="ql-desc">Add sources and meeting context; produce a grounded build brief.</p>
+                <span class="ql-chip">Grounded build brief</span>
+              </button>
+            </article>
+
+            <div class="ql-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10h11M11 6l4 4-4 4"/></svg></div>
+
+            <!-- 3. Antigravity Agent Harness -->
+            <article class="ql-card" data-app="antigravity">
+              <a class="ql-open" href="https://antigravity.google/" target="_blank" rel="noopener noreferrer" aria-label="Open Antigravity Agent Harness in a new tab" title="Open Antigravity Agent Harness">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              </a>
+              <button class="ql-card-btn" type="button" aria-pressed="false" onclick="selectQuickApp('antigravity')" onkeydown="quickArrowNav(event, 'antigravity')">
+                <div class="ql-card-top">
+                  <span class="ql-logo" aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><defs><linearGradient id="vbAgyGrad" x1="10" y1="8" x2="39" y2="41" gradientUnits="userSpaceOnUse"><stop stop-color="#C4B5FD"/><stop offset=".5" stop-color="#8B9DFF"/><stop offset="1" stop-color="#67E8F9"/></linearGradient></defs><ellipse cx="24" cy="24" rx="19" ry="8.5" transform="rotate(-38 24 24)" fill="none" stroke="url(#vbAgyGrad)" stroke-width="3"/><ellipse cx="24" cy="24" rx="19" ry="8.5" transform="rotate(38 24 24)" fill="none" stroke="url(#vbAgyGrad)" stroke-width="3" opacity=".72"/><circle cx="24" cy="24" r="7" fill="url(#vbAgyGrad)"/><circle cx="37.5" cy="10.5" r="3.5" fill="#C4B5FD"/></svg>
+                  </span>
+                  <span class="ql-step">03 / BUILD</span>
+                </div>
+                <h2 class="ql-name">3. Antigravity Agent Harness</h2>
+                <p class="ql-desc">Build against the brief; retain tests and exports.</p>
+                <span class="ql-chip">Tested build + exports</span>
+              </button>
+            </article>
+
+            <div class="ql-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10h11M11 6l4 4-4 4"/></svg></div>
+
+            <!-- 4. Google Drive -->
+            <article class="ql-card" data-app="drive">
+              <a class="ql-open" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" aria-label="Open Google Drive in a new tab" title="Open Google Drive">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+              </a>
+              <button class="ql-card-btn" type="button" aria-pressed="false" onclick="selectQuickApp('drive')" onkeydown="quickArrowNav(event, 'drive')">
+                <div class="ql-card-top">
+                  <span class="ql-logo" aria-hidden="true">
+                    <svg viewBox="0 0 48 48"><path d="M30.6 4H17.4L32 29.3h13.2L30.6 4Z" fill="#00AC47"/><path d="M17.4 4 2.8 29.3 9.6 41l14.6-25.3L17.4 4Z" fill="#FFCF3F"/><path d="M9.6 41h28.8l6.8-11.7H16.4L9.6 41Z" fill="#2684FC"/><path d="m30.6 4 14.6 25.3H32L17.4 4h13.2Z" fill="#008D32" opacity=".35"/></svg>
+                  </span>
+                  <span class="ql-step">04 / KEEP</span>
+                </div>
+                <h2 class="ql-name">4. Google Drive</h2>
+                <p class="ql-desc">Store sources, working files, evidence, and final deliverables.</p>
+                <span class="ql-chip">Canonical project folder</span>
+              </button>
+            </article>
+          </div>
+
+          <div class="ql-detail" aria-live="polite">
+            <div>
+              <div id="qlDetailEyebrow" class="ql-detail-eyebrow">Handoff 01 → 02 · Create to research</div>
+              <h3 id="qlDetailTitle" class="ql-detail-title">Gemini App · Approve concept &amp; creative brief</h3>
+              <p id="qlDetailText" class="ql-detail-text">Approve the concept, audience, creative brief, and asset list before grounding in Gemini Notebook.</p>
+            </div>
+            <div class="ql-io">
+              <div class="ql-io-row"><span class="ql-io-label">Input</span><span id="qlDetailInput" class="ql-io-value">Goal, audience, constraints</span></div>
+              <div class="ql-io-row"><span class="ql-io-label">Output</span><span id="qlDetailOutput" class="ql-io-value">Approved concept + creative brief + asset list</span></div>
+            </div>
+            <div class="ql-actions">
+              <button id="qlCopyBtn" type="button" class="btn btn--glass btn--sm" onclick="copyGeminiHandoffs()">Copy handoffs</button>
+              <a id="qlDetailLaunch" class="btn btn--cyan btn--sm" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Open Gemini App ↗</a>
+            </div>
+          </div>
+
+          <div class="ql-return">
+            <div><strong>↺ Return loop:</strong> Reuse the Drive folder in Notebook or Gemini for the next iteration.</div>
+            <a class="btn btn--gold btn--sm" href="https://101.vidiflow.net/gemini/" target="_blank" rel="noopener noreferrer">Open 101 Gemini Mission Control ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const apps = {
+        gemini: {
+          name: 'Gemini App',
+          title: 'Approve concept & creative brief',
+          eyebrow: 'Handoff 01 → 02 · Create to research',
+          text: 'Approve the concept, audience, creative brief, and asset list before grounding in Gemini Notebook.',
+          input: 'Goal, audience, constraints',
+          output: 'Approved concept + creative brief + asset list',
+          url: 'https://gemini.google.com/app'
+        },
+        notebook: {
+          name: 'Gemini Notebook',
+          title: 'Ground the build brief in sources',
+          eyebrow: 'Handoff 02 → 03 · Research to build',
+          text: 'Add sources and meeting context; produce a grounded build brief for Antigravity Agent Harness.',
+          input: 'Creative brief, sources, meeting context',
+          output: 'Grounded build brief + requirements',
+          url: 'https://notebooklm.google.com/'
+        },
+        antigravity: {
+          name: 'Antigravity Agent Harness',
+          title: 'Build against the brief',
+          eyebrow: 'Handoff 03 → 04 · Build to delivery',
+          text: 'Build against the brief; retain tests and exports together for the Google Drive handoff.',
+          input: 'Grounded build brief, sources, assets',
+          output: 'Working build + tests + exports',
+          url: 'https://antigravity.google/'
+        },
+        drive: {
+          name: 'Google Drive',
+          title: 'Store deliverables & close the loop',
+          eyebrow: 'Return loop 04 → 01 · Reuse and iterate',
+          text: 'Store sources, working files, evidence, and final deliverables. Reuse the Drive folder in Notebook or Gemini for the next iteration.',
+          input: 'Sources, working files, tests, exports',
+          output: 'Final deliverables + reusable Drive folder',
+          url: 'https://drive.google.com/drive/my-drive'
+        }
+      };
+      const order = ['gemini', 'notebook', 'antigravity', 'drive'];
+
+      window.selectQuickApp = function (key) {
+        const app = apps[key];
+        if (!app) return;
+        document.querySelectorAll('.ql-card').forEach(function (card) {
+          const selected = card.dataset.app === key;
+          card.classList.toggle('active', selected);
+          const btn = card.querySelector('.ql-card-btn');
+          if (btn) btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+        });
+        document.getElementById('qlDetailEyebrow').textContent = app.eyebrow;
+        document.getElementById('qlDetailTitle').textContent = app.name + ' · ' + app.title;
+        document.getElementById('qlDetailText').textContent = app.text;
+        document.getElementById('qlDetailInput').textContent = app.input;
+        document.getElementById('qlDetailOutput').textContent = app.output;
+        const launch = document.getElementById('qlDetailLaunch');
+        launch.href = app.url;
+        launch.textContent = 'Open ' + app.name + ' ↗';
+      };
+
+      window.quickArrowNav = function (event, key) {
+        if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(event.key)) return;
+        event.preventDefault();
+        const delta = (event.key === 'ArrowRight' || event.key === 'ArrowDown') ? 1 : -1;
+        const next = order[(order.indexOf(key) + delta + order.length) % order.length];
+        window.selectQuickApp(next);
+        const target = document.querySelector('.ql-card[data-app="' + next + '"] .ql-card-btn');
+        if (target) target.focus();
+      };
+
+      window.copyGeminiHandoffs = function () {
+        const text = 'GEMINI LANE — FOUR-APP HANDOFFS\n'
+          + '1. Gemini App: Approve the concept, audience, creative brief, and asset list.\n'
+          + '2. Gemini Notebook: Add sources and meeting context; produce a grounded build brief.\n'
+          + '3. Gemini Antigravity: Build against the brief; retain tests and exports.\n'
+          + '4. Google Drive: Store sources, working files, evidence, and final deliverables.\n'
+          + 'Return loop: Reuse the Drive folder in Notebook or Gemini for the next iteration.';
+        const btn = document.getElementById('qlCopyBtn');
+        function copied() {
+          btn.textContent = 'Copied ✓';
+          window.setTimeout(function () { btn.textContent = 'Copy handoffs'; }, 1600);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(copied).catch(function () { btn.textContent = 'Copy failed'; });
+        } else {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          try { document.execCommand('copy'); copied(); } catch (e) { btn.textContent = 'Copy failed'; }
+          area.remove();
+        }
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VidiFlow™ &amp; VidiBiz™ A2UI v1.0 Spec · React, Jetpack Compose &amp; SwiftUI Workbench</title>
+  <meta name="description" content="One canonical A2UI v1.0 JSONL stream and W3C DTCG design token spec rendered natively across React / Web, Jetpack Compose, and SwiftUI.">
+  <meta name="theme-color" content="#05070d">
+  <link rel="icon" href="assets/img/brand/vm-mark-aperture.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/KumbhSans-wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/vidibiz.css">
+  <link rel="stylesheet" href="assets/css/vidibiz-a2ui.css">
+  <link rel="stylesheet" href="assets/css/vidibiz-a2ui-workbench.css">
+</head>
+<body>
+
+  <div class="broadcast-bar">
+    <div class="shell broadcast-bar__inner">
+      <span class="live-chip"><span class="pulse-dot"></span> A2UI v1.0 Cross-Platform Design Spec</span>
+      <div class="broadcast-items">
+        <span><strong>Tokens:</strong> W3C DTCG JSON</span>
+        <span><strong>Catalog:</strong> vidi.catalog.json (17 Components)</span>
+        <span><strong>Targets:</strong> React / Web · Jetpack Compose · SwiftUI</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand-lockup" href="index.html">
+        <span class="brand-mark">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" stroke="#C9A46A" stroke-width="3"/>
+            <path d="M18 22L32 46L46 22" stroke="#F0D9A8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="32" cy="17" r="3.5" fill="#22D3EE"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-word">Vidi<span class="gold">Biz</span><sup class="tm">™</sup></span>
+          <span class="brand-sub">A2UI v1.0 Multi-Device Spec</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Workbench Navigation">
+        <a href="index.html">← VidiBiz™ Home</a>
+        <a href="stu.html">Stu’s Profile</a>
+        <a href="#device-stage" class="active">3-Device Preview</a>
+        <a href="#spec-workbench">DTCG &amp; Catalog Specs</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn--cyan btn--sm" data-open-a2ui>✦ A2UI Concierge</button>
+        <a class="btn btn--gold btn--sm" href="index.html#launch-simulator">Launch VidiBiz™ →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="wb-hero">
+      <div class="wb-hero__top">
+        <div>
+          <div class="eyebrow"><span class="pulse-dot"></span> Single JSONL Stream · Three Native Renderers</div>
+          <h1>One A2UI Spec. <span class="gold">React, Jetpack Compose &amp; SwiftUI.</span></h1>
+          <p class="wb-hero__lead">
+            Every surface below is rendered from the exact same <strong>A2UI v1.0 JSONL</strong> stream and <strong>W3C DTCG</strong> design tokens (<code>#05070d</code> navy, brushed gold, Lexi cyan, Max amber, Hexi emerald, Kumbh Sans &amp; JetBrains Mono). Interact with any device to watch state sync across all three.
+          </p>
+        </div>
+        <button type="button" id="wbSyncToggle" class="wb-sync-toggle">⇄ Cross-Device State Sync: ON</button>
+      </div>
+
+      <div class="wb-toolbar">
+        <div class="wb-fixtures" role="group" aria-label="Golden A2UI Fixtures">
+          <button type="button" class="wb-pill is-active" data-fixture="matrix">◈ 2×2 USDC Matrix</button>
+          <button type="button" class="wb-pill" data-fixture="partner">★ Top 20 Partner Card</button>
+          <button type="button" class="wb-pill" data-fixture="stack">✦ Stack Recommender</button>
+          <button type="button" class="wb-pill" data-fixture="vidibio">● VidiBio™ Triple Stack</button>
+        </div>
+        <span style="font-family:var(--mono);font-size:12px;color:var(--muted);">Catalog ID: <strong style="color:var(--gold-light);">vidiflow.net/a2ui/catalog/v1</strong></span>
+      </div>
+    </section>
+
+    <!-- 3-DEVICE LIVE COMPARISON STAGE -->
+    <section id="device-stage" class="wb-stage" aria-label="Cross-Platform A2UI Device Comparison">
+      <!-- 1. React / Web -->
+      <article class="device-col">
+        <div class="device-col__label">
+          <span class="device-col__title">01 · React / Web</span>
+          <span class="device-col__sub">tokens.css · Frosted Glass</span>
+        </div>
+        <div class="device-frame frame-web device-skin--react">
+          <div class="frame-web__chrome">
+            <span class="frame-web__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="frame-web__url">https://vidibiz.com · React A2UI</span>
+          </div>
+          <div id="mount-react" class="frame-surface-pad"></div>
+        </div>
+      </article>
+
+      <!-- 2. Jetpack Compose (Android) -->
+      <article class="device-col">
+        <div class="device-col__label">
+          <span class="device-col__title">02 · Jetpack Compose</span>
+          <span class="device-col__sub">VidiTokens.kt · Material 3</span>
+        </div>
+        <div class="device-frame frame-compose device-skin--compose">
+          <div class="frame-compose__screen">
+            <div class="frame-mobile__status">
+              <span>9:41</span>
+              <span class="frame-compose__cam" aria-hidden="true"></span>
+              <span>5G · 98%</span>
+            </div>
+            <div class="frame-compose__appbar">
+              <span>VidiFlow HX · Compose</span>
+              <span>A2UI 1.0</span>
+            </div>
+            <div id="mount-compose" class="frame-surface-pad"></div>
+            <div class="frame-compose__navpill" aria-hidden="true"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. SwiftUI (iOS) -->
+      <article class="device-col">
+        <div class="device-col__label">
+          <span class="device-col__title">03 · SwiftUI</span>
+          <span class="device-col__sub">VidiTokens.swift · Translucent</span>
+        </div>
+        <div class="device-frame frame-swiftui device-skin--swiftui">
+          <div class="frame-swiftui__screen">
+            <div class="frame-mobile__status">
+              <span>9:41</span>
+              <span class="frame-swiftui__island" aria-hidden="true"></span>
+              <span>5G · 100%</span>
+            </div>
+            <div class="frame-swiftui__nav">
+              <span>‹ VidiBiz</span>
+              <span>SwiftUI A2UI</span>
+            </div>
+            <div id="mount-swiftui" class="frame-surface-pad"></div>
+            <div class="frame-swiftui__home" aria-hidden="true"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- LIVE JSONL VALIDATOR + DESIGN SPEC CODE TABS -->
+    <section id="spec-workbench" class="wb-lower" aria-label="Live JSONL Editor and Compiled Design Specs">
+      <div class="wb-panel">
+        <div class="wb-panel__head">
+          <h2>Live A2UI v1.0 JSONL Stream</h2>
+          <span id="wbValidatorStatus" class="wb-status">✓ Valid A2UI v1.0</span>
+        </div>
+        <textarea id="wbJsonlEditor" class="wb-editor" spellcheck="false" aria-label="Live A2UI JSONL Stream Editor"></textarea>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <button type="button" id="wbApplyJsonlBtn" class="btn btn--gold btn--sm">Render Across All 3 Devices →</button>
+          <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Zero raw CSS or HTML allowed in agent payloads</span>
+        </div>
+        <div class="wb-panel__head" style="margin-top:6px;">
+          <h3 style="font-size:15px;margin:0;">Reverse <code>userAction</code> Events (Client → Agent)</h3>
+        </div>
+        <pre id="wbActionLog" class="wb-action-log">Interact with any button, slider, or chip in React, Jetpack Compose, or SwiftUI above to inspect the live reverse userAction payload...</pre>
+      </div>
+
+      <div class="wb-panel">
+        <div class="wb-panel__head">
+          <h2>Core Design Specs (Single Source)</h2>
+          <button type="button" id="wbCopySpecBtn" class="btn btn--glass btn--sm">Copy Active Spec</button>
+        </div>
+        <div class="wb-code-tabs" role="tablist" aria-label="Design Specification Files">
+          <button type="button" class="wb-pill is-active" data-spec-tab="tokens.dtcg.json">tokens.dtcg.json</button>
+          <button type="button" class="wb-pill" data-spec-tab="vidi.catalog.json">vidi.catalog.json</button>
+          <button type="button" class="wb-pill" data-spec-tab="tokens.css">tokens.css (Web)</button>
+          <button type="button" class="wb-pill" data-spec-tab="VidiTokens.kt">VidiTokens.kt (Compose)</button>
+          <button type="button" class="wb-pill" data-spec-tab="VidiTokens.swift">VidiTokens.swift (SwiftUI)</button>
+        </div>
+        <pre id="wbSpecCode" class="wb-code-pre"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-base">
+      <span>© 2026 VidiFlow<sup class="tm">™</sup> &amp; VidiBiz<sup class="tm">™</sup> · Canonical A2UI v1.0 Cross-Platform Specification</span>
+      <span><a href="index.html" class="gold">← Return to VidiBiz™ Home</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/vidibiz.js" defer></script>
+  <script src="assets/js/a2ui-renderer.js" defer></script>
+  <script src="assets/js/vidibiz-a2ui-agent.js" defer></script>
+  <script src="assets/js/a2ui-spec-data.js" defer></script>
+  <script src="assets/js/a2ui-workbench.js" defer></script>
+</body>
+</html>

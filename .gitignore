@@ -1,0 +1,5 @@
+.wrangler/
+*.bak-*
+AGENTS.md
+.DS_Store
+Thumbs.db

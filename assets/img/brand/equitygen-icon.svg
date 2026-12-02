@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" class="equitygen-icon">
+  <defs>
+    <style><![CDATA[
+      /* Hover and Ambient Animations */
+      .equitygen-icon {
+        cursor: pointer;
+        user-select: none;
+      }
+
+      /* Takeoff trajectory definition */
+      .flight-path {
+        fill: none;
+        stroke: none;
+      }
+
+      /* Comet Trail */
+      .comet-tail {
+        fill: none;
+        stroke: url(#tailGrad);
+        stroke-width: 14;
+        stroke-linecap: round;
+        stroke-dasharray: 200 1200;
+        stroke-dashoffset: 1400;
+        opacity: 0;
+        filter: url(#coreGlow);
+        transition: opacity 0.3s;
+      }
+
+      /* Moving Spark Group using CSS offset-path */
+      .traveling-spark {
+        offset-path: path("M 330 710 C 400 745 540 745 640 710 C 720 680 720 580 710 510 L 640 440 L 740 340 L 850 230 L 920 160");
+        offset-distance: 82%; /* Rests right at the top-right arrow tip */
+        transform-origin: center;
+        transition: filter 0.3s;
+      }
+
+      /* Ambient pulsing when resting */
+      @keyframes idlePulse {
+        0%, 100% { transform: scale(1); opacity: 0.95; }
+        50% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 25px #ffffff); }
+      }
+      .idle-glow {
+        animation: idlePulse 2.5s ease-in-out infinite;
+      }
+
+      /* Rocket Takeoff Surge along the path */
+      @keyframes launchTakeoff {
+        0% {
+          offset-distance: 0%;
+          opacity: 0;
+          transform: scale(0.6);
+        }
+        8% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        70% {
+          offset-distance: 82%;
+          transform: scale(1.25);
+          filter: drop-shadow(0 0 35px #ffffff);
+        }
+        88% {
+          offset-distance: 94%;
+          transform: scale(1.6);
+          opacity: 1;
+          filter: drop-shadow(0 0 50px #00f0ff);
+        }
+        100% {
+          offset-distance: 100%;
+          transform: scale(0.2);
+          opacity: 0;
+        }
+      }
+
+      @keyframes tailBurn {
+        0% {
+          stroke-dashoffset: 1400;
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.9;
+        }
+        80% {
+          stroke-dashoffset: 200;
+          opacity: 1;
+        }
+        100% {
+          stroke-dashoffset: -400;
+          opacity: 0;
+        }
+      }
+
+      /* Trigger on Hover OR Click */
+      .equitygen-icon:hover .traveling-spark,
+      .equitygen-icon:active .traveling-spark {
+        animation: launchTakeoff 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .equitygen-icon:hover .comet-tail,
+      .equitygen-icon:active .comet-tail {
+        opacity: 1;
+        animation: tailBurn 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      /* Launch burst shockwave */
+      @keyframes blastRing {
+        0% { r: 10; opacity: 1; stroke-width: 8; }
+        100% { r: 90; opacity: 0; stroke-width: 1; }
+      }
+      .blast-wave {
+        display: none;
+      }
+      .equitygen-icon:hover .blast-wave {
+        display: block;
+        animation: blastRing 0.8s 0.9s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+      }
+
+      /* Arrow Tip Accent Glow on Hover */
+      .arrow-tip {
+        transition: filter 0.3s, fill 0.3s;
+      }
+      .equitygen-icon:hover .arrow-tip {
+        filter: drop-shadow(0 0 30px #ffffff);
+      }
+    ]]></style>
+
+    <!-- Background Gradients -->
+    <radialGradient id="bgGlow" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#0f111a" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#060709" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="profitGlow" cx="72%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#00f5a0" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#00f5a0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aiGlow" cx="28%" cy="72%" r="55%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Canvas Rim Lighting -->
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.7"/>
+      <stop offset="45%" stop-color="#26304f" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#00f5a0" stop-opacity="0.6"/>
+    </linearGradient>
+
+    <!-- Ribbon Gradients -->
+    <linearGradient id="eMainGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4338ca"/>
+      <stop offset="40%" stop-color="#5e6ad2"/>
+      <stop offset="70%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+
+    <!-- Arrow Base (Green) transitioning up to High-Contrast Luminous White/Platinum Tip -->
+    <linearGradient id="arrowLaunchGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="35%" stop-color="#10b981"/>
+      <stop offset="65%" stop-color="#6ee7b7"/>
+      <stop offset="85%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+
+    <!-- The Crystalline Glowing Tip Separate Gradient -->
+    <linearGradient id="diamondTipGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a7f3d0"/>
+      <stop offset="50%" stop-color="#e0fefe"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+
+    <!-- Comet Tail Gradient -->
+    <linearGradient id="tailGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#00f0ff" stop-opacity="0.8"/>
+      <stop offset="80%" stop-color="#00f5a0" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+    </linearGradient>
+
+    <!-- Specular Highlight -->
+    <linearGradient id="specularGleam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Filters -->
+    <filter id="glowFilter" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="coreGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="30" stdDeviation="40" flood-color="#000000" flood-opacity="0.85"/>
+    </filter>
+    <filter id="intenseWhiteGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="24" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 1. Canvas Card (Obsidian Glass Squircle) -->
+  <rect x="48" y="48" width="928" height="928" rx="224" ry="224" fill="url(#bgGlow)" filter="url(#cardShadow)"/>
+  <rect x="48" y="48" width="928" height="928" rx="224" ry="224" fill="url(#profitGlow)"/>
+  <rect x="48" y="48" width="928" height="928" rx="224" ry="224" fill="url(#aiGlow)"/>
+  <rect x="50" y="50" width="924" height="924" rx="222" ry="222" fill="none" stroke="url(#borderGrad)" stroke-width="4"/>
+
+  <!-- Subtle Neural Grid -->
+  <g opacity="0.12" stroke="#6366f1" stroke-width="1.5">
+    <line x1="200" y1="150" x2="200" y2="874" stroke-dasharray="8 12"/>
+    <line x1="360" y1="150" x2="360" y2="874" stroke-dasharray="8 12"/>
+    <line x1="512" y1="150" x2="512" y2="874" stroke-dasharray="8 12"/>
+    <line x1="664" y1="150" x2="664" y2="874" stroke-dasharray="8 12"/>
+    <line x1="824" y1="150" x2="824" y2="874" stroke-dasharray="8 12"/>
+    <line x1="150" y1="360" x2="874" y2="360" stroke-dasharray="8 12"/>
+    <line x1="150" y1="512" x2="874" y2="512" stroke-dasharray="8 12"/>
+    <line x1="150" y1="664" x2="874" y2="664" stroke-dasharray="8 12"/>
+  </g>
+
+  <!-- Central Glyph Shadow -->
+  <g transform="translate(0, 16)" opacity="0.5" filter="url(#glowFilter)">
+    <path d="M 280 680 C 280 735 325 780 380 780 L 640 780 C 720 780 780 720 780 640 L 780 480 L 640 480 L 640 580 C 640 610 615 635 585 635 L 420 635 C 390 635 370 615 370 585 L 370 435 C 370 405 390 385 420 385 L 620 385 C 650 385 675 360 675 330 C 675 300 650 275 620 275 L 380 275 C 325 275 280 320 280 375 Z" fill="#000000"/>
+  </g>
+
+  <!-- Ambient Under-Glow -->
+  <path d="M 280 375 C 280 320 325 275 380 275 L 620 275 C 650 275 675 300 675 330 C 675 360 650 385 620 385 L 420 385 C 390 385 370 405 370 435 L 370 585 C 370 615 390 635 420 635 L 585 635 C 615 635 640 610 640 580 L 640 480 L 780 480 L 780 640 C 780 720 720 780 640 780 L 380 780 C 325 780 280 735 280 680 Z" fill="none" stroke="url(#eMainGrad)" stroke-width="60" stroke-linejoin="round" opacity="0.3" filter="url(#glowFilter)"/>
+
+  <!-- Core Glyph: Interlocking E + G Arch -->
+  <path d="M 280 375 C 280 320 325 275 380 275 L 620 275 C 650 275 675 300 675 330 C 675 360 650 385 620 385 L 420 385 C 390 385 370 405 370 435 L 370 585 C 370 615 390 635 420 635 L 585 635 C 615 635 640 610 640 580 L 640 510 L 780 510 L 780 640 C 780 720 720 780 640 780 L 380 780 C 325 780 280 735 280 680 Z" fill="url(#eMainGrad)"/>
+
+  <!-- Center Crossbar of 'E' -->
+  <path d="M 370 480 L 540 480 C 565 480 585 500 585 525 C 585 550 565 570 540 570 L 370 570 Z" fill="url(#borderGrad)"/>
+
+  <!-- Upward Profit Arrow (G Ascent Ramp) -->
+  <path d="M 640 510 L 780 510 L 780 370 L 850 440 L 850 230 L 640 230 L 710 300 L 640 370 Z" fill="url(#arrowLaunchGrad)" filter="url(#coreGlow)"/>
+
+  <!-- HIGH-CONTRAST LUMINOUS DIAMOND TIP: Differentiates sharply from green -->
+  <!-- Beveled, crisp hyper-white arrowhead cap with radiant electric glow -->
+  <path class="arrow-tip" d="M 760 320 L 850 410 L 850 230 L 670 230 L 760 320 Z" fill="url(#diamondTipGrad)" filter="url(#intenseWhiteGlow)"/>
+  <!-- Specular Apex Core -->
+  <polygon points="850,230 790,290 820,290 850,260" fill="#ffffff" opacity="0.95"/>
+
+  <!-- Glass Specular Highlight on Ribbon -->
+  <path d="M 285 375 C 285 323 328 280 380 280 L 620 280 C 640 280 655 292 665 308 C 640 295 615 290 585 290 L 380 290 C 335 290 295 330 295 375 L 295 675 C 295 690 290 710 285 725 Z" fill="url(#specularGleam)"/>
+
+  <!-- Trajectory Path for Animation -->
+  <path class="flight-path" d="M 330 710 C 400 745 540 745 640 710 C 720 680 720 580 710 510 L 640 440 L 740 340 L 850 230 L 920 160"/>
+  <!-- Animated Comet Tail that illuminates along the path on rollover -->
+  <path class="comet-tail" d="M 330 710 C 400 745 540 745 640 710 C 720 680 720 580 710 510 L 640 440 L 740 340 L 850 230 L 920 160"/>
+
+  <!-- Blast Shockwave ring at takeoff point (850, 230) -->
+  <circle class="blast-wave" cx="850" cy="230" r="10" fill="none" stroke="#00f5a0"/>
+  <circle class="blast-wave" cx="850" cy="230" r="10" fill="none" stroke="#ffffff"/>
+
+  <!-- ======================================================== -->
+  <!-- THE TRAVELING SPARK WITH GLOWING DOT                     -->
+  <!-- Rests at top right (850, 230), streaks from (330, 710) on hover -->
+  <!-- ======================================================== -->
+  <g class="traveling-spark">
+    <!-- Ambient resting aura -->
+    <g class="idle-glow">
+      <!-- Outer Brilliant Cyan/White Corona -->
+      <circle cx="0" cy="0" r="28" fill="#e0fefe" opacity="0.4" filter="url(#glowFilter)"/>
+      <!-- Inner Electric Ring -->
+      <circle cx="0" cy="0" r="16" fill="#ffffff" filter="url(#intenseWhiteGlow)"/>
+      <!-- 4-Point High-Luminance Generative Star Flare (Pure Diamond White) -->
+      <path d="M 0 -52 Q 0 0 -52 0 Q 0 0 0 52 Q 0 0 52 0 Q 0 0 0 -52 Z" fill="#ffffff" filter="url(#intenseWhiteGlow)"/>
+      <!-- Cross Star Specular (X-Flare) -->
+      <path d="M -18 -18 L 18 18 M -18 18 L 18 -18" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+      <!-- The Center Dot: High-Contrast Electric Catalyst Bead -->
+      <!-- Sharp contrast against green: Crisp Brilliant Ice-Cyan Core -->
+      <circle cx="0" cy="0" r="7" fill="#00f0ff"/>
+      <circle cx="0" cy="0" r="3.5" fill="#ffffff"/>
+    </g>
+  </g>
+
+  <!-- Secondary Neural Spark at the Core of 'E' -->
+  <g transform="translate(560, 525)">
+    <circle cx="0" cy="0" r="6" fill="#ffffff"/>
+    <path d="M 0 -22 Q 0 0 -22 0 Q 0 0 0 22 Q 0 0 22 0 Q 0 0 0 -22 Z" fill="#ffffff" opacity="0.8"/>
+  </g>
+</svg>

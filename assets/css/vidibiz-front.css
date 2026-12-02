@@ -1,0 +1,603 @@
+/* VidiBiz™ New Front Page — Editorial Broadcast & Sovereign Studio Layer
+   Built on Grid Spec v1 (4px base, 1440px max-width, 12/8/4 cols)
+   Brand lock: Kumbh Sans (display), Open Sans (body), JetBrains Mono (telemetry) */
+
+:root {
+  --body: 'Open Sans', 'Inter', 'Kumbh Sans', system-ui, -apple-system, sans-serif;
+  --grid-gap: 24px;
+}
+
+/* Shell alignment to Grid Spec v1 */
+.shell {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 40px);
+}
+
+/* Subtle Broadcast Strip */
+.broadcast-bar {
+  background: rgba(5, 7, 13, 0.92);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.broadcast-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  padding-block: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.broadcast-items {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.broadcast-items span strong {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+/* Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(5, 7, 13, 0.78);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links a {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.18s ease;
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Cinematic Full-Bleed Hero */
+.front-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(48px, 6vw, 88px) 0 clamp(48px, 5vw, 72px);
+  border-bottom: 1px solid var(--border);
+}
+
+.front-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.front-hero__media video,
+.front-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  opacity: 0.24;
+  filter: saturate(1.08) contrast(1.06);
+}
+
+.front-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(920px 560px at 18% 25%, rgba(201, 164, 106, 0.16), transparent 65%),
+    radial-gradient(760px 500px at 84% 20%, rgba(34, 211, 238, 0.10), transparent 65%),
+    linear-gradient(180deg, rgba(5, 7, 13, 0.62) 0%, rgba(5, 7, 13, 0.86) 65%, #05070d 100%);
+}
+
+.front-hero__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+}
+
+.front-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(201, 164, 106, 0.12);
+  border: 1px solid var(--gold-border);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--gold-light);
+  margin-bottom: 20px;
+}
+
+.front-hero__title {
+  font-family: var(--brand);
+  font-size: clamp(38px, 4.8vw, 64px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  margin: 0 0 20px;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+
+.front-hero__lead {
+  font-size: clamp(16px, 1.35vw, 18.5px);
+  line-height: 1.6;
+  color: #cfd9eb;
+  max-width: 56ch;
+  margin: 0 0 28px;
+  text-wrap: pretty;
+}
+
+.front-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+/* Hero Telemetry Strip */
+.hero-telemetry {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.telemetry-cell {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(14, 19, 32, 0.72);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.telemetry-cell b {
+  display: block;
+  font-family: var(--brand);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--gold-light);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry-cell span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Stu Executive Command Card (Hero Right) */
+.stu-command-card {
+  position: relative;
+  border-radius: 18px;
+  padding: 24px;
+  background: linear-gradient(160deg, rgba(17, 24, 39, 0.88), rgba(8, 12, 22, 0.94));
+  border: 1px solid var(--gold-border);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  backdrop-filter: blur(20px);
+}
+
+.stu-command-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stu-command-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.stu-command-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 2px solid var(--gold);
+}
+
+.stu-command-status {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--emerald);
+  border: 2px solid #080c16;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+}
+
+.stu-command-role {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cyan);
+  margin-bottom: 4px;
+}
+
+.stu-command-name {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.stu-command-email {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--gold-light);
+  word-break: break-all;
+}
+
+.stu-command-quote {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  background: rgba(201, 164, 106, 0.07);
+  font-size: 14px;
+  line-height: 1.55;
+  color: #dce5f5;
+  text-wrap: pretty;
+}
+
+.stu-command-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Horizontal 4-Column Stack Swimlane (>= 1280px 4-up) */
+.front-section {
+  padding: clamp(48px, 6vw, 80px) 0;
+}
+
+.front-section--alt {
+  background: linear-gradient(180deg, rgba(10, 14, 26, 0.82), rgba(5, 7, 13, 0.96));
+  border-block: 1px solid var(--border);
+}
+
+.front-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.front-section-head h2 {
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 8px 0 8px;
+  text-wrap: balance;
+}
+
+.front-section-head p {
+  color: var(--muted);
+  max-width: 62ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.stack-swimlane {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stack-lane {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(14, 19, 32, 0.78);
+  border: 1px solid var(--border);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.stack-lane:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-border);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+.stack-lane--featured {
+  border-color: var(--gold-border);
+  background: linear-gradient(180deg, rgba(201, 164, 106, 0.08), rgba(14, 19, 32, 0.86));
+}
+
+.stack-lane .pillar-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #080c16;
+}
+
+.stack-lane .pillar-media img,
+.stack-lane .pillar-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.stack-lane .pillar-media video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.stack-lane .pillar-media:hover video,
+.stack-lane .pillar-media.is-playing video {
+  opacity: 1;
+}
+
+.stack-lane__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+  gap: 12px;
+}
+
+.stack-lane__kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.stack-lane__title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.stack-lane__summary {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cdd7ea;
+  margin: 0;
+}
+
+.stack-lane__specs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stack-lane__specs li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.stack-lane__specs li::before {
+  content: "›";
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.stack-lane__details {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.stack-lane__details summary {
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--cyan);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stack-lane__details summary::-webkit-details-marker {
+  display: none;
+}
+
+.stack-lane__details p {
+  margin: 10px 0 0;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.stack-lane__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* Stu Credential Bento (5-Card Compact Showcase) */
+.credential-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cred-card {
+  grid-column: span 4;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(14, 19, 32, 0.78);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.cred-card--wide {
+  grid-column: span 6;
+}
+
+.cred-card__media {
+  aspect-ratio: 4 / 3;
+  background: #080c16;
+  overflow: hidden;
+}
+
+.cred-card--wide .cred-card__media {
+  aspect-ratio: 16 / 10;
+}
+
+.cred-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.cred-card__media--contain {
+  padding: 12px;
+  background: radial-gradient(circle at center, rgba(201, 164, 106, 0.12), #080c16);
+}
+
+.cred-card__media--contain img {
+  object-fit: contain;
+}
+
+.cred-card__info {
+  padding: 18px 20px;
+}
+
+.cred-card__tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gold-light);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.cred-card__info h3 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.cred-card__info p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Responsive Breakpoints (Grid Spec v1: 1280 / 768 / 375) */
+@media (max-width: 1279px) {
+  .stack-swimlane {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .front-hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .broadcast-items {
+    display: none;
+  }
+  .hero-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stack-swimlane {
+    grid-template-columns: 1fr;
+  }
+  .cred-card,
+  .cred-card--wide {
+    grid-column: span 12;
+  }
+  .nav-actions .btn--glass {
+    display: none;
+  }
+}
+
+/* Staggered Reveal Animation (prefers-reduced-motion safe) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes frontFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .front-hero__copy > * {
+    animation: frontFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .front-hero__copy > *:nth-child(1) { animation-delay: 0.04s; }
+  .front-hero__copy > *:nth-child(2) { animation-delay: 0.10s; }
+  .front-hero__copy > *:nth-child(3) { animation-delay: 0.16s; }
+  .front-hero__copy > *:nth-child(4) { animation-delay: 0.22s; }
+  .front-hero__copy > *:nth-child(5) { animation-delay: 0.28s; }
+
+  .stu-command-card {
+    animation: frontFadeUp 0.6s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 176" width="560" height="176" role="img" aria-label="SimpleStack Stacked Animated Logo" class="simplestack-logo">
+  <style>
+    .simplestack-logo {
+      cursor: pointer;
+    }
+
+    .bg-pill {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      transform: scaleX(1);
+    }
+
+    .layer-anim {
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+      transform: translateY(0px);
+    }
+
+    .layer-bottom { transition-delay: 0ms; }
+    .layer-mid    { transition-delay: 55ms; }
+    .layer-top    { transition-delay: 110ms; }
+
+    .wordmark-text {
+      transition: letter-spacing 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      letter-spacing: -1px;
+    }
+
+    /* Hover: expand container to double width, cascade layers, and widen wordmark */
+    .simplestack-logo:hover .bg-pill {
+      transform: scaleX(2);
+      filter: drop-shadow(0 8px 24px rgba(34, 211, 238, 0.18));
+    }
+
+    .simplestack-logo:hover .layer-bottom {
+      transform: translateY(-1px);
+    }
+    .simplestack-logo:hover .layer-mid {
+      transform: translateY(-4.5px);
+      filter: drop-shadow(0 4px 8px rgba(56, 189, 248, 0.35));
+    }
+    .simplestack-logo:hover .layer-top {
+      transform: translateY(-8.5px);
+      filter: drop-shadow(0 8px 16px rgba(34, 211, 238, 0.5));
+    }
+
+    .simplestack-logo:hover .wordmark-text {
+      letter-spacing: 8px;
+      filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.35));
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="topGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="55%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+    <linearGradient id="topEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891B2" />
+      <stop offset="100%" stop-color="#4338CA" />
+    </linearGradient>
+    <linearGradient id="midGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.28" />
+    </linearGradient>
+  </defs>
+
+  <!-- Obsidian Pill (260px -> expands to 520px double width on hover) -->
+  <rect class="bg-pill" x="150" y="8" width="260" height="160" rx="16" fill="#0B0F17" />
+
+  <!-- Centered 3-Layer Isometric Stack directly above wordmark (tighter 16px spacing) -->
+  <g transform="translate(213, 18) scale(0.74)">
+    <!-- Bottom Layer (Slate Foundation) -->
+    <g transform="translate(0, 32)">
+      <g class="layer-anim layer-bottom">
+        <path d="M 44 52 L 44 58 Q 44 61 48 63 L 85 81.5 Q 90 84 95 81.5 L 132 63 Q 136 61 136 58 L 136 52 L 90 75 Z" fill="#1E293B" />
+        <path d="M 85 29.5 Q 90 27 95 29.5 L 132 48 Q 138 51 132 54 L 95 72.5 Q 90 75 85 72.5 L 48 54 Q 42 51 48 48 Z" fill="#334155" stroke="#475569" stroke-width="1" />
+      </g>
+    </g>
+
+    <!-- Middle Layer (Translucent Glass) -->
+    <g transform="translate(0, 16)">
+      <g class="layer-anim layer-mid">
+        <path d="M 44 52 L 44 57 Q 44 60 48 62 L 85 80.5 Q 90 83 95 80.5 L 132 62 Q 136 60 136 57 L 136 52 L 90 75 Z" fill="#1E3A8A" fill-opacity="0.55" />
+        <path d="M 85 29.5 Q 90 27 95 29.5 L 132 48 Q 138 51 132 54 L 95 72.5 Q 90 75 85 72.5 L 48 54 Q 42 51 48 48 Z" fill="url(#midGrad)" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.25" />
+      </g>
+    </g>
+
+    <!-- Top Layer (Electric Cyan -> Indigo) -->
+    <g transform="translate(0, 0)">
+      <g class="layer-anim layer-top">
+        <path d="M 44 52 L 44 58 Q 44 61 48 63 L 85 81.5 Q 90 84 95 81.5 L 132 63 Q 136 61 136 58 L 136 52 L 90 75 Z" fill="url(#topEdge)" />
+        <path d="M 85 29.5 Q 90 27 95 29.5 L 132 48 Q 138 51 132 54 L 95 72.5 Q 90 75 85 72.5 L 48 54 Q 42 51 48 48 Z" fill="url(#topGrad)" />
+        <path d="M 86 31.5 Q 90 29.5 94 31.5 L 128 48.5 L 90 67.5 L 52 48.5 Z" fill="#FFFFFF" fill-opacity="0.12" />
+      </g>
+    </g>
+  </g>
+
+  <!-- Wordmark stacked directly below icon -->
+  <text class="wordmark-text" x="280" y="144" text-anchor="middle" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="36">
+    <tspan font-weight="500" fill="#CBD5E1">Simple</tspan><tspan font-weight="700" fill="#FFFFFF">Stack</tspan>
+  </text>
+</svg>
