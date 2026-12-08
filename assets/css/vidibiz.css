@@ -170,7 +170,7 @@ img, video {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: clamp(12px, 1.3vw, 20px);
   font-family: var(--brand);
   font-size: 14.5px;
   font-weight: 600;
@@ -179,6 +179,7 @@ img, video {
 .nav-links a {
   color: var(--muted);
   transition: color 0.18s ease;
+  white-space: nowrap;
 }
 
 .nav-links a:hover,
@@ -1301,6 +1302,16 @@ img, video {
 }
 
 /* Responsive Breakpoints (1440 / 768 / 375) */
+@media (max-width: 1420px) {
+  .topbar__inner {
+    gap: 14px;
+  }
+  .nav-links {
+    gap: 12px;
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 1279px) {
   .hero__grid {
     grid-template-columns: 1fr;

@@ -75,7 +75,7 @@ textarea {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: clamp(12px, 1.3vw, 20px);
 }
 
 .nav-links a {
@@ -642,6 +642,18 @@ textarea {
 }
 
 /* Responsive Breakpoints (Grid Spec v1: 1280 / 768 / 375) */
+@media (max-width: 1420px) {
+  .topbar__inner {
+    gap: 12px;
+  }
+  .nav-links {
+    gap: 12px;
+  }
+  .nav-links a {
+    font-size: 12.5px;
+  }
+}
+
 @media (max-width: 1279px) {
   .stack-swimlane {
     grid-template-columns: repeat(2, minmax(0, 1fr));
