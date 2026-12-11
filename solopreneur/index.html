@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VidiBiz™ — Solopreneur &amp; Franchise Takeover · Zero to Live in One Week</title>
+  <meta name="description" content="Launch one business in five days or overlay the VidiFlow™ HX and Smart Stack across 5,000 acquired franchises. Managed by Stu Feldman.">
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidiBiz™">
+  <meta property="og:title" content="VidiBiz™ — Solopreneur &amp; Franchise Takeover">
+  <meta property="og:description" content="01 Zero to Visible. 02 One System, Not Five. 03 Impact Content. Scale from one operator to 5,000+ franchises.">
+  <meta property="og:url" content="https://vidibiz.com/solopreneur/">
+  <meta property="og:image" content="https://vidibiz.com/assets/img/stu/stu-bio-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/img/brand/vm-mark-aperture.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/KumbhSans-wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Kumbh+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Kumbh Sans';
+      src: url('../assets/fonts/KumbhSans-wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #05070d;
+      --bg-alt: #090d18;
+      --surface: rgba(13, 18, 31, 0.86);
+      --surface-strong: #101727;
+      --text: #eef2fa;
+      --muted: #9aa8c4;
+      --dim: #64748b;
+      --gold: #c9a46a;
+      --gold-light: #f3dfb3;
+      --gold-tint: rgba(201, 164, 106, 0.14);
+      --gold-border: rgba(201, 164, 106, 0.40);
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --violet: #a78bfa;
+      --coral: #fb7185;
+      --blue: #60a5fa;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.19);
+      --brand: 'Kumbh Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 18px;
+      --r-xl: 24px;
+      --pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--brand);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text);
+      background:
+        radial-gradient(1080px 600px at 12% -8%, rgba(201, 164, 106, 0.17), transparent 62%),
+        radial-gradient(940px 540px at 88% 0%, rgba(34, 211, 238, 0.14), transparent 60%),
+        radial-gradient(760px 520px at 50% 48%, rgba(167, 139, 250, 0.06), transparent 72%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.035;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.85) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--brand);
+      text-wrap: balance;
+      margin-top: 0;
+    }
+
+    p, li, figcaption {
+      text-wrap: pretty;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, video {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .tm {
+      font-size: 0.52em;
+      vertical-align: super;
+      color: var(--gold);
+      font-weight: 700;
+      margin-left: 1px;
+    }
+
+    .gold { color: var(--gold-light); }
+    .cyan { color: var(--cyan); }
+    .emerald { color: var(--emerald); }
+
+    .shell {
+      width: 100%;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding-inline: clamp(16px, 3vw, 40px);
+    }
+
+    /* Interactive Cursor Spotlight */
+    .spot-card {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .spot-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(243, 223, 179, 0.14), rgba(34, 211, 238, 0.06) 45%, transparent 72%);
+      z-index: 1;
+    }
+
+    .spot-card:hover::after {
+      opacity: 1;
+    }
+
+    .spot-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Sticky Topbar */
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(5, 7, 13, 0.82);
+      backdrop-filter: blur(20px) saturate(155%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bar__in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+      padding-block: 8px;
+    }
+
+    .mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .mark svg {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 12px rgba(201, 164, 106, 0.28));
+    }
+
+    .word {
+      display: block;
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+    }
+
+    .word .gold {
+      color: var(--gold);
+    }
+
+    .sub {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav a:hover,
+    .nav a[aria-current="page"] {
+      color: var(--text);
+    }
+
+    .nav a[aria-current="page"] {
+      color: var(--gold-light);
+    }
+
+    .bar-cta {
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 13px 22px;
+      border-radius: var(--pill);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn--sm {
+      font-size: 13px;
+      padding: 9px 16px;
+    }
+
+    .btn--gold {
+      background: linear-gradient(135deg, #fff1cf 0%, var(--gold-light) 40%, var(--gold) 100%);
+      color: #161005;
+      border-color: rgba(255, 241, 207, 0.52);
+      box-shadow: 0 12px 32px rgba(201, 164, 106, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .btn--gold:hover {
+      box-shadow: 0 16px 42px rgba(201, 164, 106, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .btn--ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn--ghost:hover {
+      border-color: var(--gold-border);
+      background: rgba(201, 164, 106, 0.12);
+    }
+
+    .btn--cyan {
+      background: rgba(34, 211, 238, 0.14);
+      border-color: rgba(34, 211, 238, 0.42);
+      color: #a5f3fc;
+    }
+
+    .btn--cyan:hover {
+      background: rgba(34, 211, 238, 0.24);
+      box-shadow: 0 10px 28px rgba(34, 211, 238, 0.20);
+    }
+
+    /* Hero Stage */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(46px, 6vw, 86px) 0 clamp(44px, 5vw, 72px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero__media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero__media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 24%;
+      opacity: 0.28;
+      filter: saturate(1.12) contrast(1.08);
+    }
+
+    .hero__archgrid {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+    }
+
+    .hero__aurora {
+      position: absolute;
+      top: -140px;
+      left: 50%;
+      width: 1120px;
+      height: 440px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(ellipse at center, rgba(201, 164, 106, 0.22), rgba(34, 211, 238, 0.11) 45%, transparent 72%);
+      filter: blur(44px);
+    }
+
+    .hero__scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(880px 540px at 14% 28%, rgba(201, 164, 106, 0.16), transparent 64%),
+        radial-gradient(760px 500px at 86% 20%, rgba(34, 211, 238, 0.12), transparent 64%),
+        linear-gradient(180deg, rgba(5, 7, 13, 0.56) 0%, rgba(5, 7, 13, 0.86) 70%, #05070d 100%);
+    }
+
+    .hero__grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 6.8fr) minmax(0, 5.2fr);
+      gap: clamp(28px, 3.5vw, 52px);
+      align-items: center;
+    }
+
+    .kick {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      background: rgba(201, 164, 106, 0.11);
+      padding: 7px 14px;
+      border-radius: var(--pill);
+      margin-bottom: 18px;
+      box-shadow: 0 4px 20px rgba(201, 164, 106, 0.12);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 5.8vw, 80px);
+      font-weight: 900;
+      line-height: 1.01;
+      letter-spacing: -0.032em;
+      margin: 0 0 18px;
+      max-width: 13ch;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(115deg, #fff8e6 0%, #f3dfb3 38%, #c9a46a 72%, #f7e6c4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .lead {
+      font-size: clamp(16.5px, 1.4vw, 19.5px);
+      line-height: 1.58;
+      color: #d6e0f2;
+      max-width: 50ch;
+      margin: 0 0 26px;
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .tel-cell {
+      padding: 14px 14px;
+      border-radius: var(--r-md);
+      background: rgba(13, 18, 31, 0.78);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .tel-cell:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-2px);
+    }
+
+    .tel-cell b {
+      display: block;
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--gold-light);
+      line-height: 1.15;
+    }
+
+    .tel-cell span {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hero Right: 3-Frame Visual Cinema Collage + Stu Strip */
+    .cinema-panel {
+      border-radius: var(--r-xl);
+      padding: 18px;
+      background: linear-gradient(160deg, rgba(18, 25, 42, 0.90), rgba(7, 10, 19, 0.96));
+      border: 1px solid var(--gold-border);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.62),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+        0 0 56px rgba(201, 164, 106, 0.10);
+      backdrop-filter: blur(22px);
+      display: grid;
+      gap: 12px;
+    }
+
+    .story-collage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .collage-shot {
+      position: relative;
+      margin: 0;
+      border-radius: var(--r-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #070b14;
+      aspect-ratio: 16 / 10;
+    }
+
+    .collage-shot--wide {
+      grid-column: span 2;
+      aspect-ratio: 16 / 9;
+    }
+
+    .collage-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 0.35s ease;
+    }
+
+    .collage-shot:hover img {
+      transform: scale(1.03);
+    }
+
+    .collage-cap {
+      position: absolute;
+      inset: auto 8px 8px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 10px;
+      border-radius: var(--pill);
+      background: rgba(5, 7, 13, 0.80);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(8px);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .stu-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: var(--r-md);
+      background: linear-gradient(135deg, rgba(201, 164, 106, 0.12), rgba(14, 19, 32, 0.82));
+      border: 1px solid var(--gold-border);
+    }
+
+    .stu-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .stu-strip img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .stu-strip-role {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+    }
+
+    .stu-strip-name {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 1px 0;
+    }
+
+    .stu-strip-mail {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--gold-light);
+      word-break: break-all;
+    }
+
+    /* Sections */
+    .sec {
+      padding: clamp(50px, 6vw, 84px) 0;
+    }
+
+    .sec--alt {
+      background: linear-gradient(180deg, rgba(10, 14, 26, 0.88), rgba(5, 7, 13, 0.96));
+      border-block: 1px solid var(--border);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(28px, 3.4vw, 44px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.024em;
+      margin: 0 0 8px;
+    }
+
+    .sub2 {
+      color: var(--muted);
+      margin: 0;
+      max-width: 62ch;
+      font-size: 15.5px;
+    }
+
+    /* Section 2: 1-2-3 Auto-Playing Video Stage */
+    .g3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-border);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.48);
+    }
+
+    .video-stage-card {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      border-color: rgba(201, 164, 106, 0.24);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.45);
+    }
+
+    .reel-frame {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #070b14;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .reel-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      filter: contrast(1.06) saturate(1.12);
+    }
+
+    .reel-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(5, 7, 13, 0.14) 0%, transparent 40%, rgba(5, 7, 13, 0.72) 100%);
+    }
+
+    .reel-top-bar {
+      position: absolute;
+      inset: 12px 12px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 3;
+    }
+
+    .live-reel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: var(--pill);
+      background: rgba(5, 7, 13, 0.82);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      backdrop-filter: blur(8px);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .live-reel-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .reel-expand-btn {
+      appearance: none;
+      padding: 5px 11px;
+      border-radius: var(--pill);
+      background: rgba(5, 7, 13, 0.82);
+      border: 1px solid var(--gold-border);
+      backdrop-filter: blur(8px);
+      color: var(--gold-light);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .reel-expand-btn:hover {
+      background: rgba(201, 164, 106, 0.22);
+      transform: scale(1.04);
+    }
+
+    .reel-bottom-tag {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      z-index: 3;
+      padding: 5px 12px;
+      border-radius: var(--pill);
+      background: rgba(5, 7, 13, 0.82);
+      border: 1px solid var(--gold-border);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+    }
+
+    .video-stage-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      padding: 6px;
+      background: rgba(5, 7, 13, 0.84);
+      border: 1px solid var(--border);
+    }
+
+    .num {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.52;
+    }
+
+    /* 1-2-3 Close-the-Deal Bar */
+    .closer-bar {
+      margin-top: 24px;
+      padding: 22px 26px;
+      border-radius: var(--r-xl);
+      border: 1px solid var(--gold-border);
+      background:
+        radial-gradient(480px 200px at 0% 50%, rgba(201, 164, 106, 0.20), transparent 70%),
+        radial-gradient(460px 200px at 100% 50%, rgba(34, 211, 238, 0.12), transparent 70%),
+        linear-gradient(135deg, rgba(18, 25, 42, 0.94), rgba(7, 10, 19, 0.98));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.48);
+    }
+
+    .closer-chain {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .closer-title {
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 900;
+      margin: 0;
+      color: #ffffff;
+    }
+
+    .closer-title span {
+      color: var(--gold-light);
+    }
+
+    /* Section 3: Operating Framework & Lightbox */
+    .arch-frame {
+      position: relative;
+      margin: 0 0 22px;
+      background: #070b14;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.56);
+    }
+
+    .arch-trigger {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+      text-align: left;
+    }
+
+    .arch-trigger img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .arch-trigger:hover img {
+      transform: scale(1.01);
+    }
+
+    .arch-inspect-pill {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--pill);
+      background: rgba(5, 7, 13, 0.84);
+      border: 1px solid var(--gold-border);
+      backdrop-filter: blur(10px);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-light);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .arch-cap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 13px 20px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .arch-cap-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .arch-cap a,
+    .arch-cap button {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .arch-cap a:hover,
+    .arch-cap button:hover {
+      text-decoration: underline;
+    }
+
+    .pillar-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pillar-btn {
+      position: relative;
+      appearance: none;
+      text-align: left;
+      padding: 16px 16px 14px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: rgba(14, 19, 32, 0.85);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .pillar-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      opacity: 0.45;
+      transition: opacity 0.18s ease;
+    }
+
+    .pillar-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .pillar-btn.is-active::before {
+      opacity: 1;
+    }
+
+    .pillar-btn__num {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .pillar-btn__name {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .pillar-btn__sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .pillar-btn[data-tone="cyan"]::before { background: var(--cyan); }
+    .pillar-btn[data-tone="coral"]::before { background: var(--coral); }
+    .pillar-btn[data-tone="violet"]::before { background: var(--violet); }
+    .pillar-btn[data-tone="emerald"]::before { background: var(--emerald); }
+    .pillar-btn[data-tone="blue"]::before { background: var(--blue); }
+
+    .pillar-btn[data-tone="cyan"] .pillar-btn__num { color: var(--cyan); }
+    .pillar-btn[data-tone="coral"] .pillar-btn__num { color: var(--coral); }
+    .pillar-btn[data-tone="violet"] .pillar-btn__num { color: var(--violet); }
+    .pillar-btn[data-tone="emerald"] .pillar-btn__num { color: var(--emerald); }
+    .pillar-btn[data-tone="blue"] .pillar-btn__num { color: var(--blue); }
+
+    .pillar-btn.is-active[data-tone="cyan"] {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 12px 28px rgba(34, 211, 238, 0.12);
+    }
+    .pillar-btn.is-active[data-tone="coral"] {
+      border-color: var(--coral);
+      background: rgba(251, 113, 133, 0.12);
+      box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.35), 0 12px 28px rgba(251, 113, 133, 0.12);
+    }
+    .pillar-btn.is-active[data-tone="violet"] {
+      border-color: var(--violet);
+      background: rgba(167, 139, 250, 0.12);
+      box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.35), 0 12px 28px rgba(167, 139, 250, 0.12);
+    }
+    .pillar-btn.is-active[data-tone="emerald"] {
+      border-color: var(--emerald);
+      background: rgba(52, 211, 153, 0.12);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35), 0 12px 28px rgba(52, 211, 153, 0.12);
+    }
+    .pillar-btn.is-active[data-tone="blue"] {
+      border-color: var(--blue);
+      background: rgba(96, 165, 250, 0.12);
+      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.35), 0 12px 28px rgba(96, 165, 250, 0.12);
+    }
+
+    .pillar-readout {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      padding: 20px 22px;
+      border-radius: var(--r-lg);
+      background: rgba(7, 10, 19, 0.94);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .readout-cell b {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .readout-cell span {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.42;
+    }
+
+    /* Section 4: Franchise Takeover (PE Multi-Tenant Overlay) */
+    .pe-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pe-visual-card {
+      padding: 22px;
+      border-radius: var(--r-xl);
+      background: linear-gradient(160deg, rgba(18, 25, 42, 0.92), rgba(7, 10, 19, 0.98));
+      border: 1px solid rgba(34, 211, 238, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+
+    .pe-hero-img {
+      border-radius: var(--r-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      aspect-ratio: 16 / 9;
+    }
+
+    .pe-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .scale-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .scale-btn {
+      appearance: none;
+      padding: 10px 8px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: rgba(5, 7, 13, 0.78);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+
+    .scale-btn.is-active,
+    .scale-btn:hover {
+      border-color: var(--cyan);
+      color: #ffffff;
+      background: rgba(34, 211, 238, 0.14);
+    }
+
+    .pe-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pe-kpi {
+      padding: 14px;
+      border-radius: var(--r-md);
+      background: rgba(5, 7, 13, 0.72);
+      border: 1px solid var(--border);
+    }
+
+    .pe-kpi b {
+      display: block;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold-light);
+      line-height: 1.15;
+    }
+
+    .pe-kpi span {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .pe-caps-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pe-caps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      flex: 1;
+    }
+
+    .pe-cap-card {
+      padding: 20px;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pe-cap-card:hover {
+      border-color: rgba(34, 211, 238, 0.40);
+    }
+
+    .pe-cap-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      padding: 6px;
+      background: rgba(5, 7, 13, 0.82);
+      border: 1px solid var(--border);
+    }
+
+    .pe-cap-card h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .pe-cap-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Section 5: Visual 5-Day Storyboard */
+    .sprint-progress-track {
+      height: 4px;
+      border-radius: var(--pill);
+      background: rgba(255, 255, 255, 0.08);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .sprint-progress-fill {
+      height: 100%;
+      width: 20%;
+      border-radius: var(--pill);
+      background: linear-gradient(90deg, var(--cyan), var(--gold-light));
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.55);
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sprint-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .sprint-step {
+      position: relative;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sprint-step:hover,
+    .sprint-step.is-active {
+      transform: translateY(-2px);
+      border-color: var(--gold-border);
+      background: linear-gradient(180deg, rgba(201, 164, 106, 0.09), rgba(13, 18, 31, 0.92));
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38);
+    }
+
+    .sprint-photo {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: #070b14;
+    }
+
+    .sprint-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .sprint-body {
+      position: relative;
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .sprint-ghost {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+
+    .sprint-day {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+    }
+
+    .sprint-day::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(201, 164, 106, 0.75);
+    }
+
+    .sprint-step h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .sprint-step p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.48;
+      flex: 1;
+    }
+
+    .sprint-output {
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: var(--r-sm);
+      background: rgba(5, 7, 13, 0.74);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--cyan);
+    }
+
+    /* Section 6: Luxury Pricing Cards ($4,000 Crowned Deal Closer) */
+    .price {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .pkg {
+      margin: -24px -24px 14px;
+      border-radius: var(--r-lg) var(--r-lg) 0 0;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--border);
+      line-height: 0;
+    }
+
+    .pkg img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .price-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .speed-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: var(--pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .price .amt {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -0.028em;
+      line-height: 1.08;
+    }
+
+    .price .amt small {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+
+    .price ul {
+      list-style: none;
+      margin: 10px 0 18px;
+      padding: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      flex: 1;
+      display: grid;
+      gap: 8px;
+    }
+
+    .price li {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+    }
+
+    .price li::before {
+      content: "✓";
+      color: var(--emerald);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .price .btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .feat {
+      border-color: var(--gold-border);
+      background: linear-gradient(180deg, rgba(201, 164, 106, 0.13), rgba(13, 18, 31, 0.95));
+      box-shadow: 0 0 0 1px rgba(201, 164, 106, 0.18), 0 26px 68px rgba(201, 164, 106, 0.14);
+    }
+
+    .feat::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), #fff4d2, var(--gold));
+      z-index: 4;
+    }
+
+    .tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 4;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #fff1cf, var(--gold));
+      color: #191308;
+      padding: 5px 12px;
+      border-radius: var(--pill);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--dim);
+      margin: 18px 0 0;
+    }
+
+    /* Section 7: Comparison Table */
+    .cmpwrap {
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow-x: auto;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
+    }
+
+    .cmp {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      min-width: 620px;
+    }
+
+    .cmp th,
+    .cmp td {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .cmp tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .cmp th {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      background: rgba(5, 7, 13, 0.60);
+    }
+
+    .cmp th.col-feat,
+    .cmp td.col-feat {
+      background: rgba(201, 164, 106, 0.08);
+    }
+
+    .cmp th.col-feat {
+      color: var(--gold-light);
+    }
+
+    .cmp td:first-child {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .cmp .yes {
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    .cmp .no {
+      color: #475569;
+    }
+
+    .cmp tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .cmp-scroll-cue {
+      display: none;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      margin-bottom: 8px;
+    }
+
+    /* Section 8: Brief Box */
+    .brief-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+      padding: clamp(24px, 3.2vw, 38px);
+      border-radius: var(--r-xl);
+      border: 1px solid var(--gold-border);
+      background:
+        radial-gradient(560px 260px at 0% 50%, rgba(201, 164, 106, 0.18), transparent 70%),
+        radial-gradient(480px 240px at 100% 50%, rgba(34, 211, 238, 0.11), transparent 70%),
+        rgba(13, 18, 31, 0.92);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.52);
+    }
+
+    .brief-person {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .brief-person img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .brief-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brief-input {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-strong);
+      background: rgba(5, 7, 13, 0.88);
+      color: var(--text);
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .brief-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 164, 106, 0.20);
+    }
+
+    .brief-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Native Lightbox Modals */
+    dialog.arch-modal {
+      width: min(1180px, 94vw);
+      max-width: none;
+      padding: 0;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--r-xl);
+      background: #060911;
+      color: var(--text);
+      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    dialog.arch-modal::backdrop {
+      background: rgba(2, 4, 9, 0.86);
+      backdrop-filter: blur(10px);
+    }
+
+    .arch-modal__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(14, 19, 32, 0.94);
+    }
+
+    .arch-modal__title {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .arch-modal__close {
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arch-modal__close:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .arch-modal__body img,
+    .arch-modal__body video {
+      width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      display: block;
+      background: #04060c;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      color: var(--dim);
+      font-size: 13px;
+    }
+
+    .footer-row {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    footer a:hover {
+      color: var(--gold-light);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .hero__grid,
+      .pe-grid {
+        grid-template-columns: 1fr;
+      }
+      .pillar-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pillar-readout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .sprint-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav {
+        display: none;
+      }
+      .g3,
+      .brief-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .telemetry,
+      .scale-tabs,
+      .pe-caps,
+      .pe-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pillar-tabs,
+      .pillar-readout,
+      .sprint-rail {
+        grid-template-columns: 1fr;
+      }
+      .bar-cta {
+        display: none;
+      }
+      .cmp-scroll-cue {
+        display: block;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero__media video {
+        display: none;
+      }
+      .hero__media {
+        background: url('../assets/img/heroes/hero-group-pose.jpg') center 24% / cover no-repeat;
+        opacity: 0.18;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes soloFadeUp {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .hero__copy > * {
+        animation: soloFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .hero__copy > *:nth-child(1) { animation-delay: 0.04s; }
+      .hero__copy > *:nth-child(2) { animation-delay: 0.10s; }
+      .hero__copy > *:nth-child(3) { animation-delay: 0.16s; }
+      .hero__copy > *:nth-child(4) { animation-delay: 0.22s; }
+      .hero__copy > *:nth-child(5) { animation-delay: 0.28s; }
+      .cinema-panel {
+        animation: soloFadeUp 0.6s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="shell bar__in">
+    <a class="mark" href="../">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" stroke="#C9A46A" stroke-width="3"/>
+        <path d="M18 22L32 46L46 22" stroke="#F0D9A8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="17" r="3.5" fill="#22D3EE"/>
+      </svg>
+      <span>
+        <span class="word">Vidi<span class="gold">Biz</span><sup class="tm">™</sup></span>
+        <span class="sub">Solopreneur &amp; Franchise Takeover</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Solopreneur Navigation">
+      <a href="#overview">1-2-3 Reels</a>
+      <a href="#architecture">Framework</a>
+      <a href="#enterprise">Franchise Takeover</a>
+      <a href="#sprint">5-Day Sprint</a>
+      <a href="#pricing">Packages</a>
+      <a href="../">Home</a>
+      <a href="../artcraft/">ArtCraft</a>
+      <a href="../free-apps/">Free Apps</a>
+      <a href="../GeminiGo/">GeminiGo</a>
+    </nav>
+
+    <a class="btn btn--gold btn--sm bar-cta" href="#pricing">Close the $4,000 Stack →</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="solo-hero-title">
+    <div class="hero__media" aria-hidden="true">
+      <video src="../assets/video/hero-cover-loop.mp4" poster="../assets/img/heroes/hero-group-pose.jpg" autoplay muted loop playsinline></video>
+      <div class="hero__scrim"></div>
+    </div>
+    <div class="hero__archgrid" aria-hidden="true"></div>
+    <div class="hero__aurora" aria-hidden="true"></div>
+
+    <div class="shell hero__grid">
+      <div class="hero__copy">
+        <span class="kick"><span class="dot"></span> Stu Feldman Desk · 1–2–3 to Live</span>
+        <h1 id="solo-hero-title">One System. One Week.<br><em>Built to Take Over.</em></h1>
+        <p class="lead">
+          Launch a solo company in five days—or overlay the exact same VidiFlow<sup class="tm">™</sup> HX and Smart Stack across 5,000 acquired franchises from one command plane.
+        </p>
+
+        <div class="cta">
+          <a class="btn btn--gold" href="#overview">Watch the 1–2–3 Reels ↓</a>
+          <a class="btn btn--cyan" href="#enterprise">Franchise Takeover ↓</a>
+        </div>
+
+        <div class="telemetry" aria-label="Launch and Scale Metrics">
+          <div class="tel-cell">
+            <b>5 Days</b>
+            <span>Zero to Live</span>
+          </div>
+          <div class="tel-cell">
+            <b>1–2–3</b>
+            <span>Close Flow</span>
+          </div>
+          <div class="tel-cell">
+            <b>$4,000</b>
+            <span>Full Stack + Shop</span>
+          </div>
+          <div class="tel-cell">
+            <b>5,000+</b>
+            <span>Multi-Tenant Units</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual 3-Frame Cinema Collage + Stu Strip -->
+      <aside class="cinema-panel spot-card" aria-label="Stu Feldman Visual Showcase">
+        <div class="story-collage">
+          <figure class="collage-shot collage-shot--wide">
+            <img src="../assets/img/heroes/hero-group-pose-color.jpg" alt="VidiBiz brand production cast in studio">
+            <figcaption class="collage-cap"><span>01 · Brand Live</span><span>Studio Cast</span></figcaption>
+          </figure>
+          <figure class="collage-shot">
+            <img src="../assets/img/heroes/hero-podcast-host-color.jpg" alt="Creator filming Impact Content in studio">
+            <figcaption class="collage-cap"><span>02 · Impact Content</span></figcaption>
+          </figure>
+          <figure class="collage-shot">
+            <img src="../assets/img/groups/studio-broadcast-duo.png" alt="Dual anchors at Vidi.NEWS broadcast desk">
+            <figcaption class="collage-cap"><span>03 · Broadcast Desk</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="stu-strip">
+          <div class="stu-strip-left">
+            <img src="../assets/img/stu/stu-headshot-clean.jpg" alt="Stu Feldman — Managing Partner" width="104" height="104">
+            <div>
+              <div class="stu-strip-role">Managing Partner · Direct Desk</div>
+              <div class="stu-strip-name">Stu Feldman</div>
+              <a class="stu-strip-mail" href="mailto:cryptocashbuilders@gmail.com">✉ cryptocashbuilders@gmail.com</a>
+            </div>
+          </div>
+          <a class="btn btn--gold btn--sm" href="mailto:cryptocashbuilders@gmail.com?subject=Book%20the%20%244%2C000%20Full%20Stack%20%E2%80%94%20Solopreneur%20Start">Close Deal →</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 2: THE 1-2-3 AUTO-PLAYING VIDEO STAGE -->
+  <section class="sec reveal" id="overview">
+    <div class="shell">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">01 · The 1–2–3 Video Story</div>
+          <h2>Starting. Running. <span class="gold">Growing.</span></h2>
+          <p class="sub2">Three live reels showing the exact system that takes a single founder live in five days—and closes the $4,000 Full Stack.</p>
+        </div>
+        <a class="btn btn--gold btn--sm" href="#pricing">See $4,000 Full Stack ↓</a>
+      </div>
+
+      <div class="g3">
+        <!-- 01: Zero to Visible -->
+        <article class="card video-stage-card spot-card">
+          <div class="reel-frame">
+            <video src="../assets/video/prong-1.mp4" poster="../assets/img/heroes/hero-streamer-color.jpg" autoplay muted loop playsinline></video>
+            <div class="reel-top-bar">
+              <span class="live-reel-pill">● LIVE REEL</span>
+              <button type="button" class="reel-expand-btn" onclick="openReelModal('../assets/video/prong-1.mp4', '01 · Starting — Zero to Visible')">⤢ Expand</button>
+            </div>
+            <span class="reel-bottom-tag">01 · STARTING</span>
+          </div>
+          <div class="video-stage-body">
+            <div class="card-top">
+              <img class="card-icon" src="../assets/img/brand/quicklaunch-icon.svg" alt="" width="40" height="40">
+              <span class="num">Act I · Launch</span>
+            </div>
+            <h3>Zero to Visible</h3>
+            <p>Idea to live site, flagship offer, and instant authority in five working days.</p>
+          </div>
+        </article>
+
+        <!-- 02: One System, Not Five -->
+        <article class="card video-stage-card spot-card">
+          <div class="reel-frame">
+            <video src="../assets/video/prong-2.mp4" poster="../assets/img/groups/team-command.jpg" autoplay muted loop playsinline></video>
+            <div class="reel-top-bar">
+              <span class="live-reel-pill">● LIVE REEL</span>
+              <button type="button" class="reel-expand-btn" onclick="openReelModal('../assets/video/prong-2.mp4', '02 · Running — One System, Not Five')">⤢ Expand</button>
+            </div>
+            <span class="reel-bottom-tag">02 · RUNNING</span>
+          </div>
+          <div class="video-stage-body">
+            <div class="card-top">
+              <img class="card-icon" src="../assets/img/brand/vidiflow-hx-icon.svg" alt="" width="40" height="40">
+              <span class="num">Act II · Command</span>
+            </div>
+            <h3>One System, Not Five</h3>
+            <p>VidiCRM, VidiERP, and VidiBot unified inside one VidiFlow<sup class="tm">™</sup> HX command view.</p>
+          </div>
+        </article>
+
+        <!-- 03: Impact Content · Content Keeps Coming -->
+        <article class="card video-stage-card spot-card">
+          <div class="reel-frame">
+            <video src="../assets/video/prong-3.mp4" poster="../assets/img/heroes/hero-podcast-duo-color.jpg" autoplay muted loop playsinline></video>
+            <div class="reel-top-bar">
+              <span class="live-reel-pill">● LIVE REEL</span>
+              <button type="button" class="reel-expand-btn" onclick="openReelModal('../assets/video/prong-3.mp4', '03 · Growing — Impact Content · Content Keeps Coming')">⤢ Expand</button>
+            </div>
+            <span class="reel-bottom-tag">03 · GROWING</span>
+          </div>
+          <div class="video-stage-body">
+            <div class="card-top">
+              <img class="card-icon" src="../assets/img/brand/vidibuzz-icon.svg" alt="" width="40" height="40">
+              <span class="num">Act III · Scale</span>
+            </div>
+            <h3>Impact Content · Content Keeps Coming</h3>
+            <p>Five impact videos week one, then up to 100 VidiShops<sup class="tm">™</sup> product clips straight from your catalog.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- 1-2-3 Close-the-Deal Bar -->
+      <div class="closer-bar spot-card">
+        <div>
+          <div class="closer-chain">01 ZERO TO VISIBLE → 02 ONE SYSTEM → 03 IMPACT CONTENT</div>
+          <h3 class="closer-title">$4,000 Full Stack — <span>Core + VidiShops™ + Up to 100 Product Videos</span></h3>
+        </div>
+        <a class="btn btn--gold" href="mailto:cryptocashbuilders@gmail.com?subject=Book%20the%20%244%2C000%20Full%20Stack%20%E2%80%94%20Solopreneur%20Start">Lock In $4,000 with Stu →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: OPERATING FRAMEWORK MAP + LIGHTBOX + 5-PILLAR EXPLORER -->
+  <section class="sec sec--alt reveal" id="architecture" aria-labelledby="arch-heading">
+    <div class="shell">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">02 · VidiFlow™ HX &amp; Smart Stack Architecture</div>
+          <h2 id="arch-heading">The Solopreneur <span class="gold">Operating Framework</span></h2>
+          <p class="sub2">Five VidiFlow<sup class="tm">™</sup> HX pillars mapped directly to Smart Stack outcomes—click the diagram for full-screen view.</p>
+        </div>
+        <a class="btn btn--cyan btn--sm" href="#enterprise">Scale to 5,000 Units ↓</a>
+      </div>
+
+      <figure class="arch-frame">
+        <button type="button" class="arch-trigger" onclick="openArchModal()" aria-label="Inspect Solopreneur Architecture Map full-screen">
+          <img src="../assets/img/solopreneur/solopreneur-architecture-map.jpg" loading="lazy" decoding="async" alt="Solopreneur Business Architecture and Systems Operating Framework: VidiFlow HX operational pillars (01 Client to Vidi CRM, 02 Content to SCX Marketing, 03 Agents to VidiBot - VF HX, 04 Accounting to Vidi ERP, 05 Analytics to What works) mapped to Smart Stack outcomes.">
+          <span class="arch-inspect-pill">🔍 Click to inspect full-screen</span>
+        </button>
+        <figcaption class="arch-cap">
+          <span>VidiFlow™ HX &amp; Smart Stack · Business Architecture Map</span>
+          <span class="arch-cap-actions">
+            <button type="button" onclick="openArchModal()">Inspect Lightbox ⤢</button>
+            <a href="../assets/img/solopreneur/solopreneur-architecture-map.jpg" target="_blank" rel="noopener">Open raw file ↗</a>
+          </span>
+        </figcaption>
+      </figure>
+
+      <div class="pillar-tabs" role="tablist" aria-label="VidiFlow HX 5 Operational Pillars">
+        <button type="button" class="pillar-btn is-active" role="tab" aria-selected="true" data-pillar="client" data-tone="cyan" onclick="selectPillar('client')" onkeydown="pillarArrowNav(event, 'client')">
+          <span class="pillar-btn__num">01 · CLIENT</span>
+          <span class="pillar-btn__name">Vidi CRM</span>
+          <span class="pillar-btn__sub">Targets → Exposure</span>
+        </button>
+
+        <button type="button" class="pillar-btn" role="tab" aria-selected="false" data-pillar="content" data-tone="coral" onclick="selectPillar('content')" onkeydown="pillarArrowNav(event, 'content')">
+          <span class="pillar-btn__num">02 · CONTENT</span>
+          <span class="pillar-btn__name">SCX Marketing</span>
+          <span class="pillar-btn__sub">Campaign → Engagement</span>
+        </button>
+
+        <button type="button" class="pillar-btn" role="tab" aria-selected="false" data-pillar="agents" data-tone="violet" onclick="selectPillar('agents')" onkeydown="pillarArrowNav(event, 'agents')">
+          <span class="pillar-btn__num">03 · AGENTS</span>
+          <span class="pillar-btn__name">VidiBot – VF HX</span>
+          <span class="pillar-btn__sub">Operations → Agent Stack</span>
+        </button>
+
+        <button type="button" class="pillar-btn" role="tab" aria-selected="false" data-pillar="accounting" data-tone="emerald" onclick="selectPillar('accounting')" onkeydown="pillarArrowNav(event, 'accounting')">
+          <span class="pillar-btn__num">04 · ACCOUNTING</span>
+          <span class="pillar-btn__name">Vidi ERP</span>
+          <span class="pillar-btn__sub">Cash Flow → Taxes</span>
+        </button>
+
+        <button type="button" class="pillar-btn" role="tab" aria-selected="false" data-pillar="analytics" data-tone="blue" onclick="selectPillar('analytics')" onkeydown="pillarArrowNav(event, 'analytics')">
+          <span class="pillar-btn__num">05 · ANALYTICS</span>
+          <span class="pillar-btn__name">What Works</span>
+          <span class="pillar-btn__sub">Strategy → Ranking</span>
+        </button>
+      </div>
+
+      <div class="pillar-readout" aria-live="polite">
+        <div class="readout-cell">
+          <b>Core Pillar (Focus)</b>
+          <span id="rdFocus">01 · Client (Targets)</span>
+        </div>
+        <div class="readout-cell">
+          <b>System Engine</b>
+          <span id="rdEngine">Vidi CRM</span>
+        </div>
+        <div class="readout-cell">
+          <b>Smart Stack Intention → Outcome</b>
+          <span id="rdOutcome">Customer Discovery → Exposure</span>
+        </div>
+        <div class="readout-cell">
+          <b>Why It Matters</b>
+          <span id="rdWhy">Turns cold prospects into a structured pipeline from day one.</span>
+        </div>
+        <div class="readout-cell">
+          <b>Included In</b>
+          <span id="rdTier">$1,000 Week · $3,000 Core · $4,000 + Shop</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: FRANCHISE TAKEOVER (PE MULTI-TENANT OVERLAY) -->
+  <section class="sec reveal" id="enterprise" aria-labelledby="pe-heading">
+    <div class="shell">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">03 · Private Equity &amp; Multi-Tenant Turnaround</div>
+          <h2 id="pe-heading">Franchise <span class="gold">Takeover.</span></h2>
+          <p class="sub2">Overlay this exact 5-pillar engine onto 1,000, 1,500, or 5,000+ acquired locations simultaneously from one command plane.</p>
+        </div>
+        <a class="btn btn--cyan btn--sm" href="mailto:cryptocashbuilders@gmail.com?subject=Franchise%20Takeover%20%E2%80%94%20PE%20Multi-Tenant%20Overlay">Book Takeover Briefing →</a>
+      </div>
+
+      <div class="pe-grid">
+        <div class="pe-visual-card spot-card">
+          <div class="pe-hero-img">
+            <img src="../assets/img/heroes/simplestack-ecosystem.jpg" alt="Multi-tenant VidiFlow HX franchise takeover architecture" loading="lazy">
+          </div>
+
+          <div class="scale-tabs" role="tablist" aria-label="Select Portfolio Scale">
+            <button type="button" class="scale-btn" data-scale="100" onclick="selectScale(100)">100 Units</button>
+            <button type="button" class="scale-btn is-active" data-scale="1000" onclick="selectScale(1000)">1,000 Franchises</button>
+            <button type="button" class="scale-btn" data-scale="1500" onclick="selectScale(1500)">1,500 Franchises</button>
+            <button type="button" class="scale-btn" data-scale="5000" onclick="selectScale(5000)">5,000 Franchises</button>
+          </div>
+
+          <div class="pe-kpis" aria-live="polite">
+            <div class="pe-kpi">
+              <b id="peTenants">1,000</b>
+              <span>Isolated Tenant Stacks</span>
+            </div>
+            <div class="pe-kpi">
+              <b id="peClips">5,000</b>
+              <span>Month-1 Impact Clips</span>
+            </div>
+            <div class="pe-kpi">
+              <b>1 Hub</b>
+              <span>VidiFlow™ HX Control Plane</span>
+            </div>
+            <div class="pe-kpi">
+              <b>Days</b>
+              <span>Rollout Window (Not Quarters)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pe-caps-wrap">
+          <div class="pe-caps">
+            <article class="pe-cap-card spot-card">
+              <img class="pe-cap-icon" src="../assets/img/brand/vidiflow-hx-icon.svg" alt="" width="38" height="38">
+              <h3>Tenant Isolation &amp; Cloning</h3>
+              <p>Clone one proven site, VidiCRM, and VidiERP template to thousands of locations with strict data boundaries.</p>
+            </article>
+
+            <article class="pe-cap-card spot-card">
+              <img class="pe-cap-icon" src="../assets/img/brand/vidibuzz-icon.svg" alt="" width="38" height="38">
+              <h3>Fleet-Wide Impact Content</h3>
+              <p>Push brand-approved video reels and local VidiShops<sup class="tm">™</sup> catalog clips across 5,000 storefronts at once.</p>
+            </article>
+
+            <article class="pe-cap-card spot-card">
+              <img class="pe-cap-icon" src="../assets/img/brand/strategy-icon.svg" alt="" width="38" height="38">
+              <h3>Unified VidiBot Operations</h3>
+              <p>Standardize onboarding, support, service, compliance, and legal workflows across every acquired unit.</p>
+            </article>
+
+            <article class="pe-cap-card spot-card">
+              <img class="pe-cap-icon" src="../assets/img/brand/equitygen-icon.svg" alt="" width="38" height="38">
+              <h3>Portfolio Roll-Up Analytics</h3>
+              <p>Live cross-franchise cash flow, asset management, and "What Works" unit ranking for PE leadership.</p>
+            </article>
+          </div>
+
+          <a class="btn btn--gold" href="mailto:cryptocashbuilders@gmail.com?subject=Franchise%20Takeover%20%E2%80%94%20PE%20Multi-Tenant%20Overlay" style="width:100%;">Book Franchise Takeover Briefing with Stu Feldman →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: VISUAL 5-DAY STORYBOARD -->
+  <section class="sec sec--alt reveal" id="sprint">
+    <div class="shell">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">04 · Execution Storyboard</div>
+          <h2>Five days from <span class="gold">zero to live</span></h2>
+          <p class="sub2">Every day produces a concrete visual asset and working revenue infrastructure.</p>
+        </div>
+      </div>
+
+      <div class="sprint-progress-track" aria-hidden="true">
+        <div id="sprintFill" class="sprint-progress-fill"></div>
+      </div>
+
+      <div class="sprint-rail">
+        <article class="sprint-step spot-card is-active" data-day="1" tabindex="0">
+          <div class="sprint-photo">
+            <img src="../assets/img/heroes/hero-pose-him-color.jpg" alt="Founder locking the flagship offer" loading="lazy">
+          </div>
+          <div class="sprint-body">
+            <span class="sprint-ghost" aria-hidden="true">01</span>
+            <span class="sprint-day">DAY 01</span>
+            <h3>Lock the offer</h3>
+            <p>Pick the offer easiest to close and the exact buyer it serves.</p>
+            <span class="sprint-output">Output: Offer Sheet</span>
+          </div>
+        </article>
+
+        <article class="sprint-step spot-card" data-day="2" tabindex="0">
+          <div class="sprint-photo">
+            <img src="../assets/img/heroes/simplestack-ecosystem.jpg" alt="One-page site wired live" loading="lazy">
+          </div>
+          <div class="sprint-body">
+            <span class="sprint-ghost" aria-hidden="true">02</span>
+            <span class="sprint-day">DAY 02</span>
+            <h3>One-page site live</h3>
+            <p>Ship a sharp page showing what you do, who it serves, and pricing.</p>
+            <span class="sprint-output">Output: Live Domain</span>
+          </div>
+        </article>
+
+        <article class="sprint-step spot-card" data-day="3" tabindex="0">
+          <div class="sprint-photo">
+            <img src="../assets/img/groups/p04-filming.jpg" alt="Filming Impact Content clip one" loading="lazy">
+          </div>
+          <div class="sprint-body">
+            <span class="sprint-ghost" aria-hidden="true">03</span>
+            <span class="sprint-day">DAY 03</span>
+            <h3>Shoot Impact Clip #1</h3>
+            <p>Your flagship offer filmed, cut, captioned, and published.</p>
+            <span class="sprint-output">Output: Impact Video #1</span>
+          </div>
+        </article>
+
+        <article class="sprint-step spot-card" data-day="4" tabindex="0">
+          <div class="sprint-photo">
+            <img src="../assets/img/groups/p09-group.jpg" alt="Production crew capturing clips two and three" loading="lazy">
+          </div>
+          <div class="sprint-body">
+            <span class="sprint-ghost" aria-hidden="true">04</span>
+            <span class="sprint-day">DAY 04</span>
+            <h3>Clips 2–3 + VidiCRM</h3>
+            <p>Ship two more clips and pipe lead capture straight into VidiCRM.</p>
+            <span class="sprint-output">Output: Clips #2–3 + CRM</span>
+          </div>
+        </article>
+
+        <article class="sprint-step spot-card" data-day="5" tabindex="0">
+          <div class="sprint-photo">
+            <img src="../assets/img/heroes/quicklaunch-timeline.jpg" alt="Day five full launch timeline" loading="lazy">
+          </div>
+          <div class="sprint-body">
+            <span class="sprint-ghost" aria-hidden="true">05</span>
+            <span class="sprint-day">DAY 05</span>
+            <h3>Clips 4–5 + go live</h3>
+            <p>Ship clips four and five, activate VidiShops<sup class="tm">™</sup>, and launch.</p>
+            <span class="sprint-output">Output: Full Live Launch</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: THREE WAYS IN ($4,000 CROWNED DEAL CLOSER) -->
+  <section class="sec reveal" id="pricing">
+    <div class="shell">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">05 · Launch Packages</div>
+          <h2>Close the <span class="gold">1–2–3 stack</span></h2>
+          <p class="sub2">Every tier arrives with produced content and live infrastructure—scale from one unit to a full Franchise Takeover.</p>
+        </div>
+      </div>
+
+      <div class="g3">
+        <article class="card price spot-card">
+          <div class="pkg" style="background-image:url(../assets/img/packages/starter-1k.svg)">
+            <img src="../assets/img/packages/starter-1k.gif" width="720" height="405" loading="lazy" decoding="async"
+                 alt="Starter week: one page built over five days, ending live with the first leads in place.">
+          </div>
+          <div class="price-head-row">
+            <span class="num">Starter</span>
+            <span class="speed-pill">5 Working Days</span>
+          </div>
+          <span class="amt">$1,000 <small>one week</small></span>
+          <p>Zero to live in five working days.</p>
+          <ul>
+            <li>One-page site</li>
+            <li>Five content pieces</li>
+            <li>Smart stack set up and connected</li>
+            <li>CRM with your first leads</li>
+          </ul>
+          <a class="btn btn--ghost" href="mailto:cryptocashbuilders@gmail.com?subject=Starter%20week%20%E2%80%94%20%241%2C000">Start the week →</a>
+        </article>
+
+        <article class="card price spot-card">
+          <div class="pkg" style="background-image:url(../assets/img/packages/core-3k.svg)">
+            <img src="../assets/img/packages/core-3k.gif" width="720" height="405" loading="lazy" decoding="async"
+                 alt="Core package: site, CRM and ledger wired into one system with a single login.">
+          </div>
+          <div class="price-head-row">
+            <span class="num">Core package</span>
+            <span class="speed-pill">2–3 Weeks</span>
+          </div>
+          <span class="amt">$3,000 <small>flat</small></span>
+          <p>The full company setup, site to back office.</p>
+          <ul>
+            <li>Full site, not a single page</li>
+            <li>Five content pieces, produced</li>
+            <li>Smart stack, CRM and accounting wired</li>
+            <li>VidiBio hub and Smart Channel</li>
+          </ul>
+          <a class="btn btn--cyan" href="mailto:cryptocashbuilders@gmail.com?subject=Core%20package%20%E2%80%94%20%243%2C000">Book the core build →</a>
+        </article>
+
+        <article class="card price feat spot-card">
+          <span class="tag">1–2–3 Deal Closer</span>
+          <div class="pkg" style="background-image:url(../assets/img/packages/shop-4k.svg)">
+            <img src="../assets/img/packages/shop-4k.gif" width="720" height="405" loading="lazy" decoding="async"
+                 alt="Core plus shop: every product turns into its own video clip, up to one hundred items.">
+          </div>
+          <div class="price-head-row">
+            <span class="num">Core + shop</span>
+            <span class="speed-pill">Complete Stack · Up to 100 Clips</span>
+          </div>
+          <span class="amt">$4,000 <small>flat</small></span>
+          <p>Everything in Core, plus VidiShops<sup class="tm">™</sup> &amp; catalog video.</p>
+          <ul>
+            <li>All of the $3,000 package</li>
+            <li>Product shop installed and stocked</li>
+            <li>One product video per item, up to 100</li>
+            <li>Baseline product content included</li>
+          </ul>
+          <a class="btn btn--gold" href="mailto:cryptocashbuilders@gmail.com?subject=Book%20the%20%244%2C000%20Full%20Stack%20%E2%80%94%20Solopreneur%20Start">Close the $4,000 Stack →</a>
+        </article>
+      </div>
+
+      <p class="note">Prices as quoted by the VidiBiz desk. Enterprise multi-tenant Franchise Takeover pricing scales by unit volume (100 to 5,000+).</p>
+    </div>
+  </section>
+
+  <!-- SECTION 7: COMPARISON TABLE -->
+  <section class="sec sec--alt reveal" id="compare">
+    <div class="shell">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">06 · Deliverable Ladder</div>
+          <h2>What you <span class="gold">actually get</span></h2>
+          <p class="sub2">Prove the offer in a week, build the company in Core, or close the complete $4,000 storefront + video machine.</p>
+        </div>
+      </div>
+
+      <div class="cmp-scroll-cue">← Swipe horizontally to compare all tiers →</div>
+      <div class="cmpwrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>Deliverable</th>
+              <th>$1,000 week</th>
+              <th>$3,000 core</th>
+              <th class="col-feat">$4,000 + shop</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Delivery time</td><td>5 working days</td><td>2–3 weeks</td><td class="col-feat">3–4 weeks</td></tr>
+            <tr><td>Site</td><td>One page</td><td>Full site</td><td class="col-feat">Full site</td></tr>
+            <tr><td>Content pieces</td><td>5</td><td>5, produced</td><td class="col-feat">5, produced</td></tr>
+            <tr><td>Smart stack set up</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes col-feat">✓</td></tr>
+            <tr><td>CRM with first leads</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes col-feat">✓</td></tr>
+            <tr><td>Accounting wired</td><td class="no">—</td><td class="yes">✓</td><td class="yes col-feat">✓</td></tr>
+            <tr><td>VidiBio hub + Smart Channel</td><td class="no">—</td><td class="yes">✓</td><td class="yes col-feat">✓</td></tr>
+            <tr><td>Product shop installed</td><td class="no">—</td><td class="no">—</td><td class="yes col-feat">✓</td></tr>
+            <tr><td>Product videos</td><td class="no">—</td><td class="no">—</td><td class="col-feat"><strong>1 per item, up to 100</strong></td></tr>
+            <tr><td>Multi-Tenant Franchise Takeover</td><td>Template-ready</td><td>Template-ready</td><td class="col-feat"><strong>1,000–5,000+ PE Rollout</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: STU FELDMAN 1-SENTENCE BRIEF -->
+  <section class="sec reveal" id="start">
+    <div class="shell">
+      <div class="brief-box spot-card">
+        <div>
+          <div class="brief-person">
+            <img src="../assets/img/stu/stu-headshot-clean.jpg" alt="Stu Feldman" width="128" height="128">
+            <div>
+              <div class="eyebrow" style="margin-bottom:4px;">Direct to Stu Feldman</div>
+              <h2 style="margin:0;font-size:clamp(24px,2.8vw,36px);">Start with <span class="gold">one sentence</span></h2>
+            </div>
+          </div>
+          <p class="sub2">Launching one business or taking over 5,000 franchises? Tell Stu in one line and we'll map the exact rollout before you pay anything.</p>
+        </div>
+
+        <div class="brief-form">
+          <label for="soloSentence" style="font-family:var(--mono);font-size:11px;color:var(--gold-light);text-transform:uppercase;letter-spacing:.08em;">Your Business or Portfolio in One Sentence</label>
+          <input id="soloSentence" class="brief-input" type="text" placeholder="e.g. Acquiring 1,500 service franchises and need unified VidiCRM, ERP, and Impact Content.">
+          <div class="brief-actions">
+            <a id="soloMailBtn" class="btn btn--gold" href="mailto:cryptocashbuilders@gmail.com?subject=Solopreneur%20%26%20Franchise%20Takeover">Send to Stu Feldman →</a>
+            <button id="soloCopyBtn" type="button" class="btn btn--ghost" onclick="copySoloBrief()">Copy Brief</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="archModal" class="arch-modal" aria-label="Solopreneur Business Architecture Map Full View">
+  <div class="arch-modal__bar">
+    <span class="arch-modal__title">VidiFlow™ HX &amp; Smart Stack · Business Architecture Map</span>
+    <button type="button" class="arch-modal__close" onclick="closeArchModal()" aria-label="Close lightbox">✕</button>
+  </div>
+  <div class="arch-modal__body">
+    <img src="../assets/img/solopreneur/solopreneur-architecture-map.jpg" alt="Solopreneur Business Architecture and Systems Operating Framework full resolution">
+  </div>
+</dialog>
+
+<dialog id="reelModal" class="arch-modal" aria-label="Full-Screen Video Reel Player">
+  <div class="arch-modal__bar">
+    <span id="reelModalTitle" class="arch-modal__title">VidiBiz™ Studio Reel</span>
+    <button type="button" class="arch-modal__close" onclick="closeReelModal()" aria-label="Close video modal">✕</button>
+  </div>
+  <div class="arch-modal__body">
+    <video id="reelModalVideo" controls playsinline autoplay loop></video>
+  </div>
+</dialog>
+
+<footer>
+  <div class="shell footer-row">
+    <span>VidiBiz<sup class="tm">™</sup> · In the End All Business is Personal<sup class="tm">™</sup></span>
+    <span class="footer-links">
+      <a href="../">Home</a>
+      <a href="./">Solo Start</a>
+      <a href="../artcraft/">ArtCraft</a>
+      <a href="../free-apps/">Free Apps</a>
+      <a href="../GeminiGo/">GeminiGo</a>
+      <a href="https://vidishops.com/" target="_blank" rel="noopener">VidiShops.com ↗</a>
+      <a href="https://vidicrm.com/" target="_blank" rel="noopener">VidiCRM.com ↗</a>
+      <a href="https://vidibio.net/" target="_blank" rel="noopener">VidiBio.net ↗</a>
+      <a href="https://vidiflow.net/" target="_blank" rel="noopener">VidiFlow.net ↗</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Cursor spotlight */
+    if (!reducedMotion && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.spot-card').forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+    }
+
+    /* Fullscreen Reel Modal */
+    const reelModal = document.getElementById('reelModal');
+    const reelModalVideo = document.getElementById('reelModalVideo');
+    const reelModalTitle = document.getElementById('reelModalTitle');
+    window.openReelModal = function (src, title) {
+      if (!reelModal || !reelModalVideo) return;
+      if (reelModalTitle) reelModalTitle.textContent = title || 'VidiBiz™ Studio Reel';
+      reelModalVideo.src = src;
+      reelModalVideo.muted = false;
+      if (typeof reelModal.showModal === 'function') reelModal.showModal();
+      const p = reelModalVideo.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+    window.closeReelModal = function () {
+      if (!reelModal) return;
+      if (reelModalVideo) {
+        reelModalVideo.pause();
+        reelModalVideo.removeAttribute('src');
+        reelModalVideo.load();
+      }
+      if (typeof reelModal.close === 'function') reelModal.close();
+    };
+    if (reelModal) {
+      reelModal.addEventListener('click', function (e) {
+        if (e.target === reelModal) window.closeReelModal();
+      });
+      reelModal.addEventListener('close', function () {
+        if (reelModalVideo) reelModalVideo.pause();
+      });
+    }
+
+    /* Architecture Map Lightbox */
+    const archModal = document.getElementById('archModal');
+    window.openArchModal = function () {
+      if (archModal && typeof archModal.showModal === 'function') archModal.showModal();
+    };
+    window.closeArchModal = function () {
+      if (archModal && typeof archModal.close === 'function') archModal.close();
+    };
+    if (archModal) {
+      archModal.addEventListener('click', function (e) {
+        if (e.target === archModal) window.closeArchModal();
+      });
+    }
+
+    /* Interactive 5-Pillar Explorer */
+    const pillars = {
+      client: {
+        focus: '01 · Client (Targets)',
+        engine: 'Vidi CRM',
+        outcome: 'Customer Discovery → Exposure',
+        why: 'Turns cold prospects into a structured pipeline from day one.',
+        tier: '$1,000 Week · $3,000 Core · $4,000 + Shop'
+      },
+      content: {
+        focus: '02 · Content (Sales Campaign)',
+        engine: 'SCX Marketing',
+        outcome: 'Video + Brand - Community → Engagement',
+        why: 'Keeps Impact Content and community touchpoints shipping every week.',
+        tier: '$1,000 Week · $3,000 Core · $4,000 + Shop'
+      },
+      agents: {
+        focus: '03 · Agents (Operations)',
+        engine: 'VidiBot – VF HX',
+        outcome: 'Onboarding · Support · Service · Compliance · Legal · Agent Stack',
+        why: 'Automates onboarding, support, and compliance without adding headcount.',
+        tier: '$1,000 Week · $3,000 Core · $4,000 + Shop'
+      },
+      accounting: {
+        focus: '04 · Accounting (Cash Flow)',
+        engine: 'Vidi ERP',
+        outcome: 'Income · Asset Mgmt. · Taxes',
+        why: 'Keeps revenue, assets, and tax readiness clean inside one ledger.',
+        tier: '$3,000 Core · $4,000 + Shop'
+      },
+      analytics: {
+        focus: '05 · Analytics (Strategy)',
+        engine: 'What Works',
+        outcome: 'Tracking & Ranking',
+        why: 'Ranks top-converting offers and units across single or multi-tenant fleets.',
+        tier: '$3,000 Core · $4,000 + Shop'
+      }
+    };
+    const order = ['client', 'content', 'agents', 'accounting', 'analytics'];
+
+    window.selectPillar = function (key) {
+      const p = pillars[key];
+      if (!p) return;
+      document.querySelectorAll('.pillar-btn').forEach(function (btn) {
+        const active = btn.dataset.pillar === key;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      document.getElementById('rdFocus').textContent = p.focus;
+      document.getElementById('rdEngine').textContent = p.engine;
+      document.getElementById('rdOutcome').textContent = p.outcome;
+      document.getElementById('rdWhy').textContent = p.why;
+      document.getElementById('rdTier').textContent = p.tier;
+    };
+
+    window.pillarArrowNav = function (event, key) {
+      if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(event.key)) return;
+      event.preventDefault();
+      const delta = (event.key === 'ArrowRight' || event.key === 'ArrowDown') ? 1 : -1;
+      const next = order[(order.indexOf(key) + delta + order.length) % order.length];
+      window.selectPillar(next);
+      const target = document.querySelector('.pillar-btn[data-pillar="' + next + '"]');
+      if (target) target.focus();
+    };
+
+    /* Portfolio Scale Selector (Franchise Takeover) */
+    window.selectScale = function (units) {
+      document.querySelectorAll('.scale-btn').forEach(function (btn) {
+        btn.classList.toggle('is-active', Number(btn.dataset.scale) === units);
+      });
+      const tenantsEl = document.getElementById('peTenants');
+      const clipsEl = document.getElementById('peClips');
+      if (tenantsEl) tenantsEl.textContent = units.toLocaleString('en-US');
+      if (clipsEl) clipsEl.textContent = (units * 5).toLocaleString('en-US');
+    };
+
+    /* Interactive 5-Day Sprint Stepper */
+    const sprintFill = document.getElementById('sprintFill');
+    const sprintSteps = document.querySelectorAll('.sprint-step[data-day]');
+    function activateDay(dayNum) {
+      sprintSteps.forEach(function (step) {
+        step.classList.toggle('is-active', Number(step.dataset.day) <= dayNum);
+      });
+      if (sprintFill) sprintFill.style.width = (dayNum * 20) + '%';
+    }
+    sprintSteps.forEach(function (step) {
+      const dayNum = Number(step.dataset.day);
+      step.addEventListener('mouseenter', function () { activateDay(dayNum); });
+      step.addEventListener('click', function () { activateDay(dayNum); });
+      step.addEventListener('focus', function () { activateDay(dayNum); });
+    });
+
+    /* Scroll reveal */
+    const reveals = document.querySelectorAll('.reveal');
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      reveals.forEach(function (el) { el.classList.add('is-visible'); });
+    } else {
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      reveals.forEach(function (el) { io.observe(el); });
+    }
+
+    /* 1-Sentence Brief Mailto & Clipboard */
+    const sentenceIn = document.getElementById('soloSentence');
+    const mailBtn = document.getElementById('soloMailBtn');
+    if (sentenceIn && mailBtn) {
+      sentenceIn.addEventListener('input', function () {
+        const val = sentenceIn.value.trim();
+        const body = val
+          ? 'Hi Stu,\n\nHere is my business or portfolio in one sentence:\n' + val + '\n\nLet’s map the VidiBiz Solopreneur / Franchise Takeover rollout.'
+          : '';
+        mailBtn.href = 'mailto:cryptocashbuilders@gmail.com?subject=Solopreneur%20%26%20Franchise%20Takeover'
+          + (body ? '&body=' + encodeURIComponent(body) : '');
+      });
+    }
+
+    window.copySoloBrief = function () {
+      const val = (sentenceIn && sentenceIn.value.trim())
+        ? sentenceIn.value.trim()
+        : 'VidiBiz Solopreneur & Franchise Takeover inquiry for Stu Feldman (cryptocashbuilders@gmail.com)';
+      const btn = document.getElementById('soloCopyBtn');
+      function markCopied() {
+        btn.textContent = 'Copied ✓';
+        window.setTimeout(function () { btn.textContent = 'Copy Brief'; }, 1600);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(val).then(markCopied).catch(function () { btn.textContent = 'Copy failed'; });
+      } else {
+        const area = document.createElement('textarea');
+        area.value = val;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); markCopied(); } catch (e) { btn.textContent = 'Copy failed'; }
+        area.remove();
+      }
+    };
+  })();
+</script>
+
+</body>
+</html>

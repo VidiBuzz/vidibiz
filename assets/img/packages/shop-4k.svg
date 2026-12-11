@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" width="720" height="405" role="img" aria-labelledby="t d">
+  <title id="t">VidiBiz Core plus Shop, $4,000 flat, one product video per item</title>
+  <desc id="d">A shop grid of twelve products, each turning into a video clip, with the clip counter running to one hundred.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070a12"/><stop offset="1" stop-color="#0c111e"/>
+    </linearGradient>
+    <radialGradient id="glowGold" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#c9a46a" stop-opacity=".20"/><stop offset="1" stop-color="#c9a46a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".14"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.14em}
+      .h{font-family:'Kumbh Sans','Segoe UI',system-ui,-apple-system,sans-serif}
+      .w8{font-weight:800}.w7{font-weight:700}
+      .muted{fill:#98a6c0}.dim{fill:#64748b}.text{fill:#eef2fa}
+      .gold{fill:#c9a46a}.goldl{fill:#f0d9a8}
+      .tile{fill:#c9a46a;fill-opacity:.10;stroke:#c9a46a;stroke-opacity:.28}
+      .play{fill:none;stroke:#22d3ee;stroke-opacity:.55;stroke-width:1.2}
+    </style>
+  </defs>
+
+  <rect width="720" height="405" fill="url(#bg)"/>
+  <ellipse cx="120" cy="40" rx="360" ry="220" fill="url(#glowGold)"/>
+  <ellipse cx="640" cy="90" rx="300" ry="200" fill="url(#glowCyan)"/>
+
+  <text x="26" y="31" class="mono gold" font-size="9">CORE + SHOP  ·  CONTENT AT SCALE</text>
+  <text x="694" y="31" class="mono dim" font-size="9" text-anchor="end">VIDIBIZ</text>
+  <line x1="26" y1="40" x2="694" y2="40" stroke="#ffffff" stroke-opacity=".07"/>
+
+  <!-- product grid: 4 x 3 -->
+  <g id="grid">
+    <g><rect class="tile" x="34" y="66" width="74" height="74" rx="8"/><circle class="play" cx="71" cy="101" r="13"/><path d="M67.6 95l9 6-9 6z" fill="#22d3ee" fill-opacity=".9"/><rect x="53" y="124" width="36" height="3" rx="1.5" fill="#ffffff" fill-opacity=".16"/><rect x="59" y="130" width="24" height="2" rx="1" fill="#c9a46a" fill-opacity=".28"/></g>
+    <g><rect class="tile" x="118" y="66" width="74" height="74" rx="8"/><circle class="play" cx="155" cy="101" r="13"/><path d="M151.6 95l9 6-9 6z" fill="#22d3ee" fill-opacity=".9"/><rect x="137" y="124" width="36" height="3" rx="1.5" fill="#ffffff" fill-opacity=".16"/><rect x="143" y="130" width="24" height="2" rx="1" fill="#c9a46a" fill-opacity=".28"/></g>
+    <g><rect class="tile" x="202" y="66" width="74" height="74" rx="8"/><circle class="play" cx="239" cy="101" r="13"/><path d="M235.6 95l9 6-9 6z" fill="#22d3ee" fill-opacity=".9"/><rect x="221" y="124" width="36" height="3" rx="1.5" fill="#ffffff" fill-opacity=".16"/><rect x="227" y="130" width="24" height="2" rx="1" fill="#c9a46a" fill-opacity=".28"/></g>
+    <g><rect class="tile" x="286" y="66" width="74" height="74" rx="8"/><circle class="play" cx="323" cy="101" r="13"/><path d="M319.6 95l9 6-9 6z" fill="#22d3ee" fill-opacity=".9"/><rect x="305" y="124" width="36" height="3" rx="1.5" fill="#ffffff" fill-opacity=".16"/><rect x="311" y="130" width="24" height="2" rx="1" fill="#c9a46a" fill-opacity=".28"/></g>
+
+    <g><rect class="tile" x="34" y="150" width="74" height="74" rx="8"/><circle class="play" cx="71" cy="185" r="13"/><path d="M67.6 179l9 6-9 6z" fill="#22d3ee" fill-opacity=".9"/><rect x="53" y="208" width="36" height="3" rx="1.5" fill="#ffffff" fill-opacity=".16"/><rect x="59" y="214" width="24" height="2" rx="1" fill="#c9a46a" fill-opacity=".28"/></g>
+    <g><rect class="tile" x="118" y="150" width="74" height="74" rx="8"/><circle class="play" cx="155" cy="185" r="13"/><path d="M151.6 179l9 6-9 6z" fill="#22d3ee" fill-opacity=".9"/><rect x="137" y="208" width="36" height="3" rx="1.5" fill="#ffffff" fill-opacity=".16"/><rect x="143" y="214" width="24" height="2" rx="1" fill="#c9a46a" fill-opacity=".28"/></g>
+    <g><rect class="tile" x="202" y="150" width="74" height="74" rx="8"/><circle class="play" cx="239" cy="185" r="13"/><path d="M235.6 179l9 6-9 6z" fill="#22d3ee" fill-opacity=".9"/><rect x="221" y="208" width="36" height="3" rx="1.5" fill="#ffffff" fill-opacity=".16"/><rect x="227" y="214" width="24" height="2" rx="1" fill="#c9a46a" fill-opacity=".28"/></g>
+    <g><rect class="tile" x="286" y="150" width="74" height="74" rx="8"/><circle class="play" cx="323" cy="185" r="13"/><path d="M319.6 179l9 6-9 6z" fill="#22d3ee" fill-opacity=".9"/><rect x="305" y="208" width="36" height="3" rx="1.5" fill="#ffffff" fill-opacity=".16"/><rect x="311" y="214" width="24" height="2" rx="1" fill="#c9a46a" fill-opacity=".28"/></g>
+
+    <g><rect class="tile" x="34" y="234" width="74" height="74" rx="8"/><circle class="play" cx="71" cy="269" r="13"/><path d="M67.6 263l9 6-9 6z" fill="#22d3ee" fill-opacity=".9"/><rect x="53" y="292" width="36" height="3" rx="1.5" fill="#ffffff" fill-opacity=".16"/><rect x="59" y="298" width="24" height="2" rx="1" fill="#c9a46a" fill-opacity=".28"/></g>
+    <g><rect class="tile" x="118" y="234" width="74" height="74" rx="8"/><circle class="play" cx="155" cy="269" r="13"/><path d="M151.6 263l9 6-9 6z" fill="#22d3ee" fill-opacity=".9"/><rect x="137" y="292" width="36" height="3" rx="1.5" fill="#ffffff" fill-opacity=".16"/><rect x="143" y="298" width="24" height="2" rx="1" fill="#c9a46a" fill-opacity=".28"/></g>
+    <g><rect class="tile" x="202" y="234" width="74" height="74" rx="8"/><circle class="play" cx="239" cy="269" r="13"/><path d="M235.6 263l9 6-9 6z" fill="#22d3ee" fill-opacity=".9"/><rect x="221" y="292" width="36" height="3" rx="1.5" fill="#ffffff" fill-opacity=".16"/><rect x="227" y="298" width="24" height="2" rx="1" fill="#c9a46a" fill-opacity=".28"/></g>
+    <g><rect class="tile" x="286" y="234" width="74" height="74" rx="8"/><circle class="play" cx="323" cy="269" r="13"/><path d="M319.6 263l9 6-9 6z" fill="#22d3ee" fill-opacity=".9"/><rect x="305" y="292" width="36" height="3" rx="1.5" fill="#ffffff" fill-opacity=".16"/><rect x="311" y="298" width="24" height="2" rx="1" fill="#c9a46a" fill-opacity=".28"/></g>
+  </g>
+
+  <!-- clip counter -->
+  <text x="392" y="78" class="mono muted" font-size="10">product clips</text>
+  <text x="390" y="136" class="h w8 text" font-size="46">100</text>
+  <text x="478" y="136" class="mono dim" font-size="10">of 100</text>
+  <rect x="392" y="168" width="288" height="5" rx="2.5" fill="#ffffff" fill-opacity=".07"/>
+  <rect x="392" y="168" width="288" height="5" rx="2.5" fill="#22d3ee">
+    <animate attributeName="width" values="20;288" dur="2.4s" fill="freeze"/>
+  </rect>
+
+  <circle cx="398" cy="200" r="2.4" fill="#34d399"/>
+  <text x="410" y="204" class="h muted" font-size="10">one video per item</text>
+  <circle cx="398" cy="226" r="2.4" fill="#34d399"/>
+  <text x="410" y="230" class="h muted" font-size="10">no studio, no crew</text>
+  <circle cx="398" cy="252" r="2.4" fill="#34d399"/>
+  <text x="410" y="256" class="h muted" font-size="10">stocked and indexed</text>
+
+  <rect x="392" y="288" width="288" height="68" rx="10" fill="#c9a46a" fill-opacity=".08" stroke="#c9a46a" stroke-opacity=".30"/>
+  <text x="406" y="309" class="h w7 goldl" font-size="11">Every item becomes a clip</text>
+  <text x="406" y="326" class="h muted" font-size="9.5">the shop sells while you sleep</text>
+  <text x="406" y="344" class="mono dim" font-size="8.5">up to 100 products</text>
+
+  <text x="34" y="394" class="h w8 text" font-size="16">$4,000</text>
+  <text x="104" y="394" class="mono dim" font-size="9">flat  ·  everything in core, plus the shop</text>
+</svg>

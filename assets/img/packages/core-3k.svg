@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" width="720" height="405" role="img" aria-labelledby="t d">
+  <title id="t">VidiBiz Core, $3,000 flat, site to back office</title>
+  <desc id="d">Site, CRM and ledger panels wired into one system with a single login.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070a12"/><stop offset="1" stop-color="#0c111e"/>
+    </linearGradient>
+    <radialGradient id="glowGold" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#c9a46a" stop-opacity=".20"/><stop offset="1" stop-color="#c9a46a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".14"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.14em}
+      .h{font-family:'Kumbh Sans','Segoe UI',system-ui,-apple-system,sans-serif}
+      .w8{font-weight:800}
+      .muted{fill:#98a6c0}.dim{fill:#64748b}.text{fill:#eef2fa}
+      .gold{fill:#c9a46a}.goldl{fill:#f0d9a8}
+    </style>
+  </defs>
+
+  <rect width="720" height="405" fill="url(#bg)"/>
+  <ellipse cx="120" cy="40" rx="360" ry="220" fill="url(#glowGold)"/>
+  <ellipse cx="640" cy="90" rx="300" ry="200" fill="url(#glowCyan)"/>
+
+  <text x="26" y="31" class="mono gold" font-size="9">CORE  ·  SITE TO BACK OFFICE</text>
+  <text x="694" y="31" class="mono dim" font-size="9" text-anchor="end">VIDIBIZ</text>
+  <line x1="26" y1="40" x2="694" y2="40" stroke="#ffffff" stroke-opacity=".07"/>
+
+  <!-- connector spine -->
+  <line x1="470" y1="66" x2="470" y2="290" stroke="#c9a46a" stroke-opacity=".35" stroke-width="1.4"/>
+  <line x1="470" y1="97" x2="530" y2="178" stroke="#c9a46a" stroke-opacity=".22"/>
+  <line x1="470" y1="173" x2="530" y2="178" stroke="#c9a46a" stroke-opacity=".22"/>
+  <line x1="470" y1="249" x2="530" y2="178" stroke="#c9a46a" stroke-opacity=".22"/>
+
+  <!-- panels -->
+  <g>
+    <rect x="34" y="66" width="356" height="62" rx="10" fill="#0e1320" fill-opacity=".94" stroke="#ffffff" stroke-opacity=".11"/>
+    <rect x="48" y="80" width="34" height="34" rx="8" fill="#c9a46a" fill-opacity=".12" stroke="#c9a46a" stroke-opacity=".32"/>
+    <rect x="55" y="88" width="18" height="14" rx="3" fill="none" stroke="#f0d9a8" stroke-opacity=".8" stroke-width="1.2"/>
+    <line x1="55" y1="93" x2="73" y2="93" stroke="#f0d9a8" stroke-opacity=".6" stroke-width="1"/>
+    <text x="94" y="89" class="h w8 text" font-size="14">SITE</text>
+    <text x="94" y="104" class="h muted" font-size="10.5">full site, not one page</text>
+  </g>
+  <g>
+    <rect x="34" y="142" width="356" height="62" rx="10" fill="#0e1320" fill-opacity=".94" stroke="#ffffff" stroke-opacity=".11"/>
+    <rect x="48" y="156" width="34" height="34" rx="8" fill="#c9a46a" fill-opacity=".12" stroke="#c9a46a" stroke-opacity=".32"/>
+    <circle cx="65" cy="167" r="3.2" fill="#f0d9a8"/>
+    <line x1="59" y1="179" x2="71" y2="179" stroke="#f0d9a8" stroke-opacity=".75" stroke-width="1.4"/>
+    <text x="94" y="165" class="h w8 text" font-size="14">CRM</text>
+    <text x="94" y="180" class="h muted" font-size="10.5">leads land in one place</text>
+  </g>
+  <g>
+    <rect x="34" y="218" width="356" height="62" rx="10" fill="#0e1320" fill-opacity=".94" stroke="#ffffff" stroke-opacity=".11"/>
+    <rect x="48" y="232" width="34" height="34" rx="8" fill="#c9a46a" fill-opacity=".12" stroke="#c9a46a" stroke-opacity=".32"/>
+    <rect x="58" y="250" width="3" height="6" rx="1" fill="#f0d9a8"/>
+    <rect x="64" y="246" width="3" height="10" rx="1" fill="#f0d9a8"/>
+    <rect x="70" y="242" width="3" height="14" rx="1" fill="#f0d9a8"/>
+    <text x="94" y="241" class="h w8 text" font-size="14">LEDGER</text>
+    <text x="94" y="256" class="h muted" font-size="10.5">invoices out of the same desk</text>
+  </g>
+
+  <!-- travelling pulse down the spine -->
+  <circle cx="470" cy="90" r="2.6" fill="#f0d9a8">
+    <animate attributeName="cy" values="90;290;90" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- core node -->
+  <circle cx="584" cy="178" r="52" fill="none" stroke="#c9a46a" stroke-opacity=".34" stroke-width="1.4"/>
+  <circle cx="584" cy="178" r="52" fill="none" stroke="#c9a46a" stroke-opacity=".5" stroke-width="1.2">
+    <animate attributeName="r" values="52;66;52" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values=".45;0;.45" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="544" y="138" width="80" height="80" rx="20" fill="#c9a46a" fill-opacity=".12" stroke="#c9a46a" stroke-opacity=".6"/>
+  <text x="584" y="180" class="h w8 goldl" font-size="15" text-anchor="middle">ONE</text>
+  <text x="584" y="195" class="mono muted" font-size="8" text-anchor="middle" style="letter-spacing:.1em">system</text>
+
+  <text x="34" y="322" class="h muted" font-size="10.5">One invoice. One login. Nothing duplicated.</text>
+  <text x="34" y="390" class="h w8 text" font-size="16">$3,000</text>
+  <text x="98" y="390" class="mono dim" font-size="9">flat  ·  full company setup</text>
+</svg>
