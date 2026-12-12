@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VidiSmart.com — Corporate Bundle ($3,000 Flat) · Five Professional Deliverables</title>
+  <meta name="description" content="VidiSmart Corporate Bundle ($3,000 flat): Pitch Deck, Viral Video, Micro Site, News Story, and 10-Page Executive Summary. Produced by VidiSmart™ &amp; VidiStudios™.">
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidiSmart.com">
+  <meta property="og:title" content="VidiSmart™ Corporate Bundle — $3,000 Flat-Rate Package">
+  <meta property="og:description" content="Five professional deliverables in 2–3 weeks: Pitch Deck, Viral Video, Micro Site, News Story, and 10-Page Executive Summary.">
+  <meta property="og:url" content="https://vidibiz.com/corporate-bundle/">
+  <meta property="og:image" content="https://vidibiz.com/assets/img/corporate/vidismart-corporate-bundle.jpg">
+  <link rel="icon" href="../assets/img/brand/vm-mark-aperture.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/KumbhSans-wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Kumbh+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Kumbh Sans';
+      src: url('../assets/fonts/KumbhSans-wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #05070d;
+      --bg-alt: #090e1a;
+      --surface: rgba(14, 19, 34, 0.86);
+      --text: #eef2fa;
+      --muted: #98a6c0;
+      --dim: #64748b;
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+      --champagne: #c9a46a;
+      --blue: #3b82f6;
+      --blue-bright: #60a5fa;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --violet: #a78bfa;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.19);
+      --brand: 'Kumbh Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+      --r-md: 12px;
+      --r-lg: 18px;
+      --r-xl: 24px;
+      --pill: 999px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+
+    body {
+      margin: 0;
+      font-family: var(--brand);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text);
+      background:
+        radial-gradient(960px 520px at 50% -10%, rgba(59, 130, 246, 0.16), transparent 64%),
+        radial-gradient(840px 480px at 14% 20%, rgba(245, 158, 11, 0.12), transparent 62%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: var(--brand); text-wrap: balance; margin-top: 0; }
+    p { text-wrap: pretty; }
+    img { max-width: 100%; display: block; }
+    .tm { font-size: 0.52em; vertical-align: super; color: var(--gold-light); margin-left: 1px; }
+
+    .shell { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); }
+
+    .tilt-3d {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg;
+      transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tilt-3d::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s ease;
+      background: radial-gradient(340px circle at var(--mx) var(--my), rgba(96, 165, 250, 0.15), rgba(245, 158, 11, 0.08) 48%, transparent 72%);
+    }
+    .tilt-3d:hover::after { opacity: 1; }
+
+    /* Topbar */
+    .bar { position: sticky; top: 0; z-index: 60; background: rgba(5, 7, 13, 0.85); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+    .bar__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 70px; padding-block: 8px; }
+    .mark { display: inline-flex; align-items: center; gap: 12px; }
+    .word { font-family: var(--brand); font-weight: 900; font-size: 21px; letter-spacing: -0.02em; color: var(--blue-bright); }
+    .word span { color: #ffffff; }
+    .top-pill {
+      padding: 4px 10px; border-radius: 8px; background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45); color: var(--gold-light);
+      font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    }
+    .nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav a { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .nav a:hover, .nav a[aria-current="page"] { color: #ffffff; }
+    .nav a[aria-current="page"] { color: var(--gold-light); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: var(--brand); font-weight: 800; font-size: 14.5px; padding: 13px 22px;
+      border-radius: var(--pill); border: 1px solid var(--border-strong); cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--sm { font-size: 13px; padding: 9px 16px; }
+    .btn--blue { background: linear-gradient(135deg, #60a5fa, #2563eb); color: #fff; border-color: rgba(147, 197, 253, 0.45); box-shadow: 0 12px 30px rgba(37, 99, 235, 0.34); }
+    .btn--gold { background: linear-gradient(135deg, #fde68a, #f59e0b); color: #191205; border-color: transparent; box-shadow: 0 12px 30px rgba(245, 158, 11, 0.28); }
+    .btn--ghost { background: rgba(255, 255, 255, 0.05); color: var(--text); }
+
+    /* Hero Card */
+    .hero-wrap { padding: clamp(36px, 5vw, 64px) 0 36px; }
+    .hero-box {
+      position: relative;
+      border-radius: var(--r-xl);
+      padding: clamp(34px, 5vw, 64px) clamp(20px, 4vw, 48px);
+      text-align: center;
+      border: 1px solid var(--border-strong);
+      background:
+        radial-gradient(640px 260px at 50% 0%, rgba(59, 130, 246, 0.22), transparent 70%),
+        radial-gradient(480px 240px at 50% 100%, rgba(245, 158, 11, 0.14), transparent 70%),
+        rgba(11, 16, 29, 0.92);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.56);
+    }
+
+    .badge-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: var(--pill);
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.40);
+      font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light);
+      margin-bottom: 16px;
+    }
+
+    .hero-box h1 { font-size: clamp(34px, 4.8vw, 62px); font-weight: 900; letter-spacing: -0.028em; margin: 0 0 8px; }
+    .price-big { font-size: clamp(44px, 6vw, 72px); font-weight: 900; color: var(--gold); line-height: 1.05; margin: 0 0 14px; letter-spacing: -0.03em; }
+    .hero-sub { max-width: 60ch; margin: 0 auto 22px; color: #cbd5e1; font-size: 16.5px; }
+
+    .chip-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .chip { padding: 6px 12px; border-radius: var(--pill); font-family: var(--mono); font-size: 11px; font-weight: 700; border: 1px solid var(--border); }
+    .chip--green { background: rgba(52, 211, 153, 0.14); color: var(--emerald); border-color: rgba(52, 211, 153, 0.35); }
+    .chip--blue { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border-color: rgba(59, 130, 246, 0.35); }
+    .chip--violet { background: rgba(167, 139, 250, 0.16); color: #ddd6fe; border-color: rgba(167, 139, 250, 0.35); }
+
+    .sec { padding: 44px 0; text-align: center; }
+    .sec h2 { font-size: clamp(26px, 3vw, 38px); font-weight: 900; margin: 0 0 8px; }
+    .sec-lead { color: var(--muted); margin: 0 auto 30px; max-width: 58ch; }
+
+    /* 5 Deliverables */
+    .deliv-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; text-align: left; }
+    .deliv-card {
+      padding: 22px 18px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .deliv-card:hover { border-color: rgba(96, 165, 250, 0.45); }
+    .deliv-num { font-size: 32px; font-weight: 900; line-height: 1; opacity: 0.78; }
+    .deliv-card h3 { margin: 0; font-size: 18px; font-weight: 800; color: #fff; }
+    .deliv-card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+    /* Why 2x2 */
+    .why-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 980px; margin: 0 auto; text-align: left; }
+    .why-card { padding: 22px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); }
+    .why-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; color: #fff; }
+    .why-card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Visual Spec Lightbox Preview */
+    .spec-wrap { max-width: 980px; margin: 0 auto; border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--border-strong); background: #070b14; }
+    .spec-btn { appearance: none; border: 0; padding: 0; background: transparent; cursor: zoom-in; width: 100%; display: block; position: relative; }
+    .spec-btn img { width: 100%; height: auto; max-height: 440px; object-fit: cover; object-position: top center; }
+    .spec-pill { position: absolute; top: 14px; right: 14px; padding: 7px 14px; border-radius: var(--pill); background: rgba(5, 7, 13, 0.86); border: 1px solid var(--border-strong); font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--gold-light); }
+
+    /* Closing CTA */
+    .cta-box {
+      max-width: 980px; margin: 0 auto; padding: clamp(28px, 4vw, 48px); border-radius: var(--r-xl);
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      background: radial-gradient(520px 240px at 50% 0%, rgba(59, 130, 246, 0.16), transparent 70%), rgba(11, 16, 29, 0.94);
+    }
+    .cta-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 22px 0 16px; }
+    .contact-line { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .contact-line a { color: var(--blue-bright); text-decoration: underline; }
+
+    dialog.arch-modal { width: min(1020px, 94vw); max-width: none; padding: 0; border: 1px solid var(--border-strong); border-radius: var(--r-xl); background: #060911; color: var(--text); }
+    dialog.arch-modal::backdrop { background: rgba(2, 4, 9, 0.86); backdrop-filter: blur(10px); }
+    .arch-modal__bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+    .arch-modal__close { appearance: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.06); color: #fff; cursor: pointer; }
+
+    footer { border-top: 1px solid var(--border); margin-top: 32px; padding: 26px 0 40px; color: var(--dim); font-size: 12.5px; }
+    .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--gold-light); }
+
+    @media (max-width: 1120px) { .deliv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { .nav { display: none; } .why-grid, .deliv-grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .tilt-3d { transform: none !important; } }
+  </style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="shell bar__in">
+    <a class="mark" href="https://vidismart.com/" target="_blank" rel="noopener">
+      <span class="word">Vidi<span>Smart</span>.com</span>
+      <span class="top-pill">CORPORATE</span>
+    </a>
+
+    <nav class="nav" aria-label="VidiSmart Corporate Navigation">
+      <a href="#deliverables">5 Deliverables</a>
+      <a href="#why">Why Bundle</a>
+      <a href="../solopreneur/">SoloPreneur Quick Launch</a>
+      <a href="./" aria-current="page">Corporate Bundle</a>
+      <a href="../compute-stack/">Compute Stack</a>
+      <a href="https://vidicity.net/" target="_blank" rel="noopener">VidiCity ↗</a>
+      <a href="https://vidi.news/" target="_blank" rel="noopener">Vidi.NEWS ↗</a>
+    </nav>
+
+    <a class="btn btn--blue btn--sm" href="mailto:VidiMan@VidiSmart.com?cc=vidistudios@gmail.com&amp;subject=VidiSmart%20Corporate%20Bundle%20%E2%80%94%20%243%2C000">Start Bundle →</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero-wrap">
+    <div class="shell">
+      <div class="hero-box tilt-3d">
+        <span class="badge-pill">✓ Flat-Rate Package · VidiSmart™ × VidiStudios™</span>
+        <h1>VidiSmart<sup class="tm">™</sup> Corporate Bundle</h1>
+        <div class="price-big">$3,000</div>
+        <p class="hero-sub">
+          Everything your business needs to launch, pitch, and scale—one flat rate. Five professional-grade deliverables engineered for corporate teams, startups, and agencies that need results fast.
+        </p>
+        <div class="chip-row">
+          <span class="chip chip--green">ONE-TIME</span>
+          <span class="chip chip--blue">5 DELIVERABLES</span>
+          <span class="chip chip--violet">FLAT RATE</span>
+        </div>
+        <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
+          <a class="btn btn--gold" href="mailto:VidiMan@VidiSmart.com?cc=vidistudios@gmail.com&amp;subject=VidiSmart%20Corporate%20Bundle%20%E2%80%94%20%243%2C000">Book $3,000 Corporate Bundle →</a>
+          <a class="btn btn--ghost" href="../solopreneur/#pricing">Compare All Plans</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="deliverables">
+    <div class="shell">
+      <span class="badge-pill">★ What's Included</span>
+      <h2>Five Professional Deliverables</h2>
+      <p class="sec-lead">Every bundle includes all five items below—no add-ons, no hidden fees.</p>
+
+      <div class="deliv-grid">
+        <article class="deliv-card tilt-3d">
+          <div class="deliv-num" style="color:#38bdf8;">01</div>
+          <h3>Pitch Deck</h3>
+          <p>Presentation deck designed for investor meetings, client proposals, and stakeholder buy-in with crisp modern visuals.</p>
+        </article>
+        <article class="deliv-card tilt-3d">
+          <div class="deliv-num" style="color:#34d399;">02</div>
+          <h3>Viral Video</h3>
+          <p>High-impact video engineered for social shareability and VidiStudios<sup class="tm">™</sup> reach across short-form feeds.</p>
+        </article>
+        <article class="deliv-card tilt-3d">
+          <div class="deliv-num" style="color:#a78bfa;">03</div>
+          <h3>Micro Site</h3>
+          <p>Dedicated responsive landing page built for your campaign, product launch, or corporate initiative.</p>
+        </article>
+        <article class="deliv-card tilt-3d">
+          <div class="deliv-num" style="color:#fbbf24;">04</div>
+          <h3>News Story</h3>
+          <p>Professionally written press release and editorial story formatted for media distribution and Vidi.NEWS<sup class="tm">™</sup>.</p>
+        </article>
+        <article class="deliv-card tilt-3d">
+          <div class="deliv-num" style="color:#fb7185;">05</div>
+          <h3>10-Page Executive Summary</h3>
+          <p>Comprehensive document covering strategy, market analysis, financial projections, and implementation roadmap.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="why">
+    <div class="shell">
+      <h2>Why the Corporate Bundle?</h2>
+      <p class="sec-lead">Designed for busy teams that need a complete launch package without à la carte pricing complexity.</p>
+
+      <div class="why-grid">
+        <article class="why-card tilt-3d">
+          <h3>⚡ One Price. One Invoice.</h3>
+          <p>No per-deliverable pricing or surprise fees. $3,000 covers everything—start to finish.</p>
+        </article>
+        <article class="why-card tilt-3d">
+          <h3>⏱ Fast Turnaround</h3>
+          <p>All five deliverables produced in parallel—typical delivery within 2–3 weeks of kickoff.</p>
+        </article>
+        <article class="why-card tilt-3d">
+          <h3>🎯 Cohesive Brand Story</h3>
+          <p>Every deliverable shares a unified narrative, Kumbh Sans identity, and messaging strategy.</p>
+        </article>
+        <article class="why-card tilt-3d">
+          <h3>💼 Corporate-Ready Output</h3>
+          <p>Built for board presentations, investor decks, media distribution, and client campaigns.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="shell">
+      <div class="spec-wrap">
+        <button type="button" class="spec-btn" onclick="document.getElementById('bundleModal').showModal()">
+          <img src="../assets/img/corporate/vidismart-corporate-bundle.jpg" loading="lazy" alt="VidiSmart Corporate Bundle visual overview sheet">
+          <span class="spec-pill">🔍 View Full Bundle Sheet</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="shell">
+      <div class="cta-box tilt-3d">
+        <span class="badge-pill">🚀 Ready to Start</span>
+        <h2>Get Your Corporate Bundle</h2>
+        <p class="sec-lead" style="margin-bottom:0;">Flat-rate $3,000. Five deliverables. Everything your business needs to make an impact. Reach out and we'll get started within 24 hours.</p>
+        <div class="cta-actions">
+          <a class="btn btn--blue" href="mailto:VidiMan@VidiSmart.com?cc=vidistudios@gmail.com&amp;subject=VidiSmart%20Corporate%20Bundle%20%E2%80%94%20%243%2C000">✉ Contact VidiSmart™ &amp; VidiStudios™</a>
+          <a class="btn btn--ghost" href="../solopreneur/">← Back to SoloPreneur Quick Launch</a>
+        </div>
+        <div class="contact-line">
+          Direct Contact: <a href="mailto:VidiMan@VidiSmart.com">VidiMan@VidiSmart.com</a> · Studio: <a href="mailto:vidistudios@gmail.com">vidistudios@gmail.com</a> · <a href="https://vidismart.com/" target="_blank" rel="noopener">VidiSmart.com ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="bundleModal" class="arch-modal" aria-label="VidiSmart Corporate Bundle Overview">
+  <div class="arch-modal__bar">
+    <span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--gold-light);">VIDISMART™ CORPORATE BUNDLE · $3,000</span>
+    <button type="button" class="arch-modal__close" onclick="document.getElementById('bundleModal').close()" aria-label="Close modal">✕</button>
+  </div>
+  <img src="../assets/img/corporate/vidismart-corporate-bundle.jpg" alt="VidiSmart Corporate Bundle full sheet">
+</dialog>
+
+<footer>
+  <div class="shell footer-row">
+    <span>VidiSmart.com Corporate Bundle · Flat-Rate $3,000 · VidiMan@VidiSmart.com · vidistudios@gmail.com</span>
+    <span class="footer-links">
+      <a href="../solopreneur/">SoloPreneur Quick Launch</a>
+      <a href="../compute-stack/">Compute Stack</a>
+      <a href="https://vidismart.com/" target="_blank" rel="noopener">VidiSmart.com ↗</a>
+      <a href="https://vidicity.net/" target="_blank" rel="noopener">VidiCity.net ↗</a>
+      <a href="https://vidi.news/" target="_blank" rel="noopener">Vidi.NEWS ↗</a>
+      <a href="https://vidiflow.net/" target="_blank" rel="noopener">VidiFlow.net ↗</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!rm && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.tilt-3d').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / Math.max(1, r.width);
+          const py = (e.clientY - r.top) / Math.max(1, r.height);
+          el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          el.style.setProperty('--ry', ((px - 0.5) * 6).toFixed(2) + 'deg');
+          el.style.setProperty('--rx', ((0.5 - py) * 6).toFixed(2) + 'deg');
+        });
+        el.addEventListener('pointerleave', function () {
+          el.style.setProperty('--rx', '0deg');
+          el.style.setProperty('--ry', '0deg');
+        });
+      });
+    }
+    const dlg = document.getElementById('bundleModal');
+    if (dlg) dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  })();
+</script>
+
+</body>
+</html>

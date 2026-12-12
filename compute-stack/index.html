@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VidiSmart.com — Compute &amp; Memory Bandwidth Architecture · Consumer PC to HBM3 Pools</title>
+  <meta name="description" content="Explore the VidiSmart.com Compute &amp; Memory Bandwidth Hierarchy powering VidiFlow™ HX hybrid workforces—from Consumer PC DDR5 to &gt;3+ TB/s HBM3 compute pools.">
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidiSmart.com">
+  <meta property="og:title" content="VidiSmart.com — Compute &amp; Memory Bandwidth Stack">
+  <meta property="og:description" content="From 70 GB/s desktop DDR5 to &gt;3+ TB/s HBM3 pools: the hardware hierarchy behind VidiFlow™ HX.">
+  <meta property="og:url" content="https://vidibiz.com/compute-stack/">
+  <meta property="og:image" content="https://vidibiz.com/assets/img/compute/compute-bandwidth-map.jpg">
+  <link rel="icon" href="../assets/img/brand/vm-mark-aperture.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/KumbhSans-wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Kumbh+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Kumbh Sans';
+      src: url('../assets/fonts/KumbhSans-wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #05070d;
+      --surface: rgba(14, 19, 32, 0.86);
+      --text: #eef2fa;
+      --muted: #9aa8c4;
+      --dim: #64748b;
+      --gold: #c9a46a;
+      --gold-light: #f3dfb3;
+      --gold-border: rgba(201, 164, 106, 0.40);
+      --amber: #fbbf24;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.19);
+      --brand: 'Kumbh Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+      --r-md: 12px;
+      --r-lg: 18px;
+      --r-xl: 24px;
+      --pill: 999px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+
+    body {
+      margin: 0;
+      font-family: var(--brand);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text);
+      background:
+        radial-gradient(960px 540px at 14% -8%, rgba(251, 191, 36, 0.15), transparent 62%),
+        radial-gradient(900px 520px at 88% 4%, rgba(34, 211, 238, 0.12), transparent 62%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: var(--brand); text-wrap: balance; margin-top: 0; }
+    p { text-wrap: pretty; }
+    img { max-width: 100%; display: block; }
+    .tm { font-size: 0.52em; vertical-align: super; color: var(--gold-light); margin-left: 1px; }
+    .gold { color: var(--gold-light); }
+
+    .shell { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); }
+
+    .tilt-3d {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg;
+      transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .bar { position: sticky; top: 0; z-index: 60; background: rgba(5, 7, 13, 0.85); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+    .bar__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 70px; padding-block: 8px; }
+    .word { font-family: var(--brand); font-weight: 900; font-size: 20px; color: var(--gold-light); }
+    .word span { color: #fff; }
+    .nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav a { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .nav a:hover, .nav a[aria-current="page"] { color: #fff; }
+    .nav a[aria-current="page"] { color: var(--gold-light); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: var(--brand); font-weight: 800; font-size: 14.5px; padding: 13px 22px;
+      border-radius: var(--pill); border: 1px solid var(--border-strong); cursor: pointer;
+      transition: transform 0.16s ease; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--sm { font-size: 13px; padding: 9px 16px; }
+    .btn--gold { background: linear-gradient(135deg, #fde68a, #c9a46a); color: #191205; border-color: transparent; }
+    .btn--cyan { background: rgba(34, 211, 238, 0.14); border-color: rgba(34, 211, 238, 0.42); color: #a5f3fc; }
+    .btn--ghost { background: rgba(255, 255, 255, 0.05); color: var(--text); }
+
+    .hero { position: relative; overflow: hidden; padding: clamp(44px, 5.5vw, 76px) 0 40px; border-bottom: 1px solid var(--border); }
+    #bw3dCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.65; }
+    .hero__inner { position: relative; z-index: 2; }
+    .eyebrow { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; display: block; }
+    .hero h1 { font-size: clamp(36px, 4.8vw, 62px); font-weight: 900; line-height: 1.05; letter-spacing: -0.028em; margin: 0 0 14px; max-width: 18ch; }
+    .hero p { font-size: 17px; color: #cfd9eb; max-width: 64ch; margin: 0 0 24px; }
+
+    .sec { padding: 48px 0; }
+    .sec--alt { background: linear-gradient(180deg, rgba(10, 14, 26, 0.88), rgba(5, 7, 13, 0.96)); border-block: 1px solid var(--border); }
+    .sec h2 { font-size: clamp(26px, 3vw, 38px); font-weight: 900; margin: 0 0 8px; }
+    .sub2 { color: var(--muted); margin: 0 0 26px; max-width: 64ch; }
+
+    .map-frame {
+      border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--gold-border);
+      background: #070b14; box-shadow: 0 28px 72px rgba(0, 0, 0, 0.58);
+    }
+    .map-btn { appearance: none; border: 0; padding: 0; background: transparent; cursor: zoom-in; width: 100%; display: block; position: relative; }
+    .map-btn img { width: 100%; height: auto; }
+    .map-pill {
+      position: absolute; top: 16px; right: 16px; padding: 8px 14px; border-radius: var(--pill);
+      background: rgba(5, 7, 13, 0.86); border: 1px solid var(--gold-border);
+      font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--gold-light);
+    }
+
+    /* Interactive 7-Tier Bandwidth Explorer */
+    .bw-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 24px; align-items: start; }
+    .bw-list { display: grid; gap: 10px; }
+    .bw-tier {
+      appearance: none; width: 100%; text-align: left; padding: 14px 16px; border-radius: var(--r-md);
+      border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+      display: grid; gap: 8px; transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .bw-tier:hover, .bw-tier.is-active { border-color: var(--gold-border); background: rgba(201, 164, 106, 0.11); }
+    .bw-tier-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .bw-tier-name { font-weight: 800; font-size: 15px; }
+    .bw-tier-speed { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--gold-light); }
+    .bw-bar-bg { height: 7px; border-radius: var(--pill); background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+    .bw-bar-fill { height: 100%; border-radius: var(--pill); background: linear-gradient(90deg, var(--cyan), var(--amber)); }
+
+    .bw-detail {
+      padding: 24px; border-radius: var(--r-xl); background: linear-gradient(160deg, rgba(18, 25, 42, 0.92), rgba(7, 10, 19, 0.97));
+      border: 1px solid var(--gold-border); display: grid; gap: 16px;
+    }
+    .bw-cell b { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .bw-cell span { font-size: 16px; font-weight: 800; color: #fff; line-height: 1.4; display: block; }
+
+    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card { padding: 24px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); }
+    .card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 800; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    dialog.arch-modal { width: min(1200px, 94vw); max-width: none; padding: 0; border: 1px solid var(--gold-border); border-radius: var(--r-xl); background: #060911; color: var(--text); }
+    dialog.arch-modal::backdrop { background: rgba(2, 4, 9, 0.86); backdrop-filter: blur(10px); }
+    .arch-modal__bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+    .arch-modal__close { appearance: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.06); color: #fff; cursor: pointer; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0 42px; color: var(--dim); font-size: 13px; }
+    .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--gold-light); }
+
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .bw-grid, .g2 { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #bw3dCanvas { display: none; }
+      .tilt-3d { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="shell bar__in">
+    <a href="https://vidismart.com/" target="_blank" rel="noopener">
+      <span class="word">Vidi<span>Smart</span>.com</span>
+    </a>
+
+    <nav class="nav" aria-label="Compute Stack Navigation">
+      <a href="#hierarchy">Bandwidth Map</a>
+      <a href="#tiers">7-Tier Explorer</a>
+      <a href="../solopreneur/">SoloPreneur Quick Launch</a>
+      <a href="../corporate-bundle/">Corporate Bundle</a>
+      <a href="./" aria-current="page">Compute Stack</a>
+      <a href="https://vidicity.net/" target="_blank" rel="noopener">VidiCity ↗</a>
+      <a href="https://vidi.news/" target="_blank" rel="noopener">Vidi.NEWS ↗</a>
+    </nav>
+
+    <a class="btn btn--gold btn--sm" href="mailto:VidiMan@VidiSmart.com?cc=vidistudios@gmail.com&amp;subject=VidiSmart%20Compute%20Infrastructure%20Inquiry">Contact Infrastructure →</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <canvas id="bw3dCanvas" aria-hidden="true"></canvas>
+    <div class="shell hero__inner">
+      <span class="eyebrow">VidiSmart.com Infrastructure · Hardware to Hybrid Scale</span>
+      <h1>Memory Bandwidth &amp; <span class="gold">Compute Pool</span> Architecture</h1>
+      <p>
+        Agent velocity is governed by memory bandwidth. VidiFlow<sup class="tm">™</sup> HX Hydra Router matches every workload to the exact hardware tier—from 70 GB/s desktop inference to &gt;3+ TB/s HBM3 compute pools.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a class="btn btn--gold" href="#tiers">Explore All 7 Bandwidth Tiers ↓</a>
+        <a class="btn btn--cyan" href="../solopreneur/">← Back to SoloPreneur Quick Launch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="hierarchy">
+    <div class="shell">
+      <span class="eyebrow">01 · Full Hardware Topology</span>
+      <h2>Consumer PC to Rack-Scale Server</h2>
+      <p class="sub2">Click the blueprint below to inspect every bus, memory lane, and throughput tier full-screen.</p>
+
+      <div class="map-frame tilt-3d">
+        <button type="button" class="map-btn" onclick="document.getElementById('computeModal').showModal()">
+          <img src="../assets/img/compute/compute-bandwidth-map.jpg" loading="lazy" alt="Compute and memory bandwidth hierarchy from Internet and 1GbE up to 3+ TB/s Exotic HBM3 Compute Pool">
+          <span class="map-pill">🔍 Inspect Full Blueprint</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--alt" id="tiers">
+    <div class="shell">
+      <span class="eyebrow">02 · Interactive Bandwidth Explorer</span>
+      <h2>Click Any Tier to Inspect <span class="gold">Throughput &amp; Role</span></h2>
+      <p class="sub2">See how VidiFlow<sup class="tm">™</sup> HX routes local work, creative media, and multi-tenant enterprise fleets across the stack.</p>
+
+      <div class="bw-grid">
+        <div class="bw-list">
+          <button type="button" class="bw-tier is-active" data-tier="hbm3" onclick="selectTier('hbm3')">
+            <div class="bw-tier-top"><span class="bw-tier-name">01 · Exotic HBM3 Compute Pool</span><span class="bw-tier-speed">&gt;3+ TB/s (&gt;3,000 GB/s)</span></div>
+            <div class="bw-bar-bg"><div class="bw-bar-fill" style="width:100%;"></div></div>
+          </button>
+
+          <button type="button" class="bw-tier" data-tier="gddr7" onclick="selectTier('gddr7')">
+            <div class="bw-tier-top"><span class="bw-tier-name">02 · Next-Gen GDDR7 VRAM</span><span class="bw-tier-speed">&gt;1.5+ TB/s (1,500+ GB/s)</span></div>
+            <div class="bw-bar-bg"><div class="bw-bar-fill" style="width:55%;"></div></div>
+          </button>
+
+          <button type="button" class="bw-tier" data-tier="vram" onclick="selectTier('vram')">
+            <div class="bw-tier-top"><span class="bw-tier-name">03 · GPU VRAM Range (GDDR6X / GDDR6)</span><span class="bw-tier-speed">300–800 GB/s</span></div>
+            <div class="bw-bar-bg"><div class="bw-bar-fill" style="width:28%;"></div></div>
+          </button>
+
+          <button type="button" class="bw-tier" data-tier="ddr5srv" onclick="selectTier('ddr5srv')">
+            <div class="bw-tier-top"><span class="bw-tier-name">04 · DDR5 Server / HPC (8-Ch ECC)</span><span class="bw-tier-speed">~200+ GB/s</span></div>
+            <div class="bw-bar-bg"><div class="bw-bar-fill" style="width:14%;"></div></div>
+          </button>
+
+          <button type="button" class="bw-tier" data-tier="ddr5pc" onclick="selectTier('ddr5pc')">
+            <div class="bw-tier-top"><span class="bw-tier-name">05 · DDR5 Consumer PC (Dual Rank)</span><span class="bw-tier-speed">70–100+ GB/s</span></div>
+            <div class="bw-bar-bg"><div class="bw-bar-fill" style="width:9%;"></div></div>
+          </button>
+
+          <button type="button" class="bw-tier" data-tier="pcie" onclick="selectTier('pcie')">
+            <div class="bw-tier-top"><span class="bw-tier-name">06 · PCIe 5.0 x16 Direct Lanes</span><span class="bw-tier-speed">~64–128 GB/s</span></div>
+            <div class="bw-bar-bg"><div class="bw-bar-fill" style="width:7%;"></div></div>
+          </button>
+
+          <button type="button" class="bw-tier" data-tier="net" onclick="selectTier('net')">
+            <div class="bw-tier-top"><span class="bw-tier-name">07 · 10GbE / 1GbE / Internet Links</span><span class="bw-tier-speed">&lt;0.1–1 GB/s</span></div>
+            <div class="bw-bar-bg"><div class="bw-bar-fill" style="width:3%;"></div></div>
+          </button>
+        </div>
+
+        <aside class="bw-detail tilt-3d" aria-live="polite">
+          <div class="bw-cell"><b>Hardware Tier</b><span id="bwName">Exotic HBM3 Compute Pool</span></div>
+          <div class="bw-cell"><b>Peak Memory Bandwidth</b><span id="bwSpeed" class="gold">&gt;3+ TB/s (&gt;3,000 GB/s)</span></div>
+          <div class="bw-cell"><b>Primary Workload</b><span id="bwWork">Rack-scale multi-tenant frontier orchestration &amp; simultaneous fleet inference.</span></div>
+          <div class="bw-cell"><b>VidiFlow™ HX Role</b><span id="bwRole">Powers enterprise Franchise Takeover pools (1,000–5,000+ tenants).</span></div>
+          <a class="btn btn--gold" href="mailto:VidiMan@VidiSmart.com?cc=vidistudios@gmail.com&amp;subject=VidiSmart%20Compute%20Architecture%20Briefing">Request Architecture Briefing →</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="shell">
+      <div class="g2">
+        <article class="card tilt-3d">
+          <span class="eyebrow">Workstation Node</span>
+          <h3>Consumer PC vs. Hybrid Local Rules</h3>
+          <p>Dual-channel DDR5 (70–100+ GB/s) paired with discrete GPU VRAM handles solo operator workflows, local rules, and rapid prototyping—keeping routine cost near zero.</p>
+        </article>
+        <article class="card tilt-3d">
+          <span class="eyebrow">Rack-Scale Server</span>
+          <h3>Professional NVX 72 Rack &amp; HBM3 Pools</h3>
+          <p>8-channel ECC DDR5 (~200+ GB/s), multi-lane PCIe 5.0 (~128 GB/s), and &gt;1.5–3+ TB/s GPU pools power real-time multi-tenant VidiFlow<sup class="tm">™</sup> HX deployments.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="computeModal" class="arch-modal" aria-label="Compute Bandwidth Full Map">
+  <div class="arch-modal__bar">
+    <span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--gold-light);">VIDISMART.COM · MEMORY BANDWIDTH &amp; COMPUTE ARCHITECTURE</span>
+    <button type="button" class="arch-modal__close" onclick="document.getElementById('computeModal').close()" aria-label="Close modal">✕</button>
+  </div>
+  <img src="../assets/img/compute/compute-bandwidth-map.jpg" alt="Compute and memory bandwidth map full resolution">
+</dialog>
+
+<footer>
+  <div class="shell footer-row">
+    <span>VidiSmart.com Compute Stack · VidiMan@VidiSmart.com · vidistudios@gmail.com</span>
+    <span class="footer-links">
+      <a href="../solopreneur/">SoloPreneur Quick Launch</a>
+      <a href="../corporate-bundle/">Corporate Bundle</a>
+      <a href="https://vidismart.com/" target="_blank" rel="noopener">VidiSmart.com ↗</a>
+      <a href="https://vidicity.net/" target="_blank" rel="noopener">VidiCity.net ↗</a>
+      <a href="https://vidi.news/" target="_blank" rel="noopener">Vidi.NEWS ↗</a>
+      <a href="https://vidiflow.net/" target="_blank" rel="noopener">VidiFlow.net ↗</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canvas = document.getElementById('bw3dCanvas');
+    if (canvas && !rm) {
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const pts = Array.from({ length: 36 }, function (_, i) {
+        return { x: Math.random(), y: Math.random(), z: 0.4 + Math.random() * 0.6, sp: 0.0008 + (i % 5) * 0.0004 };
+      });
+      function resize() { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; }
+      resize(); window.addEventListener('resize', resize);
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        pts.forEach(function (p) {
+          p.x += p.sp * p.z;
+          if (p.x > 1.05) p.x = -0.05;
+          ctx.fillStyle = p.z > 0.7 ? 'rgba(251,191,36,0.65)' : 'rgba(34,211,238,0.55)';
+          ctx.fillRect(p.x * w, p.y * h, 26 * p.z, 2);
+        });
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    const tiers = {
+      hbm3: { name: 'Exotic HBM3 Compute Pool', speed: '>3+ TB/s (>3,000 GB/s)', work: 'Rack-scale multi-tenant frontier orchestration & simultaneous fleet inference.', role: 'Powers enterprise Franchise Takeover pools (1,000–5,000+ tenants).' },
+      gddr7: { name: 'Next-Gen GDDR7 VRAM', speed: '>1.5+ TB/s (1,500+ GB/s)', work: 'High-throughput video synthesis, real-time digital twins, and rapid token generation.', role: 'Drives VidiStudios™ and VidiBuzz™ studio production queues.' },
+      vram: { name: 'GPU VRAM Range (GDDR6X / GDDR6)', speed: '300–800 GB/s', work: 'Dedicated workstation & single-server local model inference.', role: 'Runs dedicated node agents on VidiFlow™ HX worker nodes.' },
+      ddr5srv: { name: 'DDR5 Server / HPC (8-Ch ECC)', speed: '~200+ GB/s', work: 'High-capacity system memory for large-context vector routing & multi-agent state.', role: 'Anchors Mez memory manager and multi-tenant CRM/ERP databases.' },
+      ddr5pc: { name: 'DDR5 Consumer PC (Dual Rank)', speed: '70–100+ GB/s', work: 'Desktop command station, browser orchestration, and lightweight local tasks.', role: 'Operator cockpit for SoloPreneur Quick Launch founders.' },
+      pcie: { name: 'PCIe 5.0 x16 Direct Lanes', speed: '~64–128 GB/s', work: 'High-speed interconnect feeding GPUs from host memory and NVMe storage.', role: 'Eliminates I/O stalls during video rendering and batch ETL.' },
+      net: { name: '10GbE / 1GbE / Internet Links', speed: '<0.1–1 GB/s', work: 'WAN transport, cloud edge CDN delivery, and distributed host sync.', role: 'Connects VidiFlow™ HX nodes across locations and Cloudflare edge.' }
+    };
+    window.selectTier = function (k) {
+      const t = tiers[k];
+      if (!t) return;
+      document.querySelectorAll('.bw-tier').forEach(function (b) { b.classList.toggle('is-active', b.dataset.tier === k); });
+      document.getElementById('bwName').textContent = t.name;
+      document.getElementById('bwSpeed').textContent = t.speed;
+      document.getElementById('bwWork').textContent = t.work;
+      document.getElementById('bwRole').textContent = t.role;
+    };
+
+    const dlg = document.getElementById('computeModal');
+    if (dlg) dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  })();
+</script>
+
+</body>
+</html>
